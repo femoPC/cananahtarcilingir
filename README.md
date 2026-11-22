@@ -90,6 +90,7 @@ Bu site tek bir oturumda, Google Haritalar sayfasındaki birkaç satırlık bilg
 8. **İnce ayar** — kısmi dolu beşinci yıldız, Google yorumlarına giden linkler, 7/24 çalışma saatleri.
 9. **Yeni tasarım** — petrol yeşili ve pirinç paleti; fotoğraflı hizmet kartları, oda ve yetkili servis rozetleri, fotoğraflarla orantılı marka bölümü, isimsiz Google yorumları, sık sorulan sorular ve arama motorları için hizmet bölgesi metni.
 10. **Oda ve kayan fotoğraflar** — siteye ilk girişte oda kaydı ekranı, üstte oda şeridi, oklu kayan fotoğraf ve oklarla kayan galeri; markalar bölümü çelik kapı odaklı hâle geldi, kumanda kopyalama çıkarıldı.
+11. **Kapıda kilit ve anahtar** — kapı fotoğrafları, dükkânın kendi kapı açma ve cam kapı videolarından alınan, kapıda kilit ve anahtarın göründüğü karelerle değiştirildi (`public/fotograflar/isler/`).
 
 ---
 

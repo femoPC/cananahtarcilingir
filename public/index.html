@@ -273,7 +273,7 @@
   .brand-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;margin-top:36px}
   .kale{position:relative;border-radius:24px;overflow:hidden;background:var(--grad-ink);color:#fff;padding:32px;min-height:360px;
     display:flex;flex-direction:column}
-  .kale .kale-bg{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;object-position:70% center}
+  .kale .kale-bg{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;object-position:center 55%}
   .kale > :not(.kale-bg){z-index:2}
   .kale::before{content:"";position:absolute;inset:0;z-index:1;background:
     linear-gradient(90deg,rgba(12,34,40,.96) 0%,rgba(12,34,40,.82) 45%,rgba(12,34,40,.25) 100%),
@@ -429,7 +429,9 @@
     nav{display:none}
     .hero{padding:44px 0 92px}
     .hero-grid,.rev-top,.contact-grid,.form-grid,.faq-grid,.brand-grid,.foot{grid-template-columns:1fr;gap:28px}
-    .hero-art{height:360px;max-width:460px;width:100%;margin:0 auto}
+    .hero-art{height:400px;max-width:460px;width:100%;margin:0 auto}
+    .ha-badge{bottom:auto;top:-14px;padding:9px 12px}
+    .ha-badge .big{font-size:1.35rem}
     section{padding:60px 0}
     .stats-grid{grid-template-columns:repeat(2,1fr)}
     .stat{border-top:1px solid var(--line);margin-top:-1px}
@@ -538,11 +540,11 @@
       <div class="hero-art">
         <div class="ha-main" id="kaydirici" role="region" aria-roledescription="carousel" aria-label="Yaptığımız işlerden fotoğraflar">
           <div class="track">
-            <figure class="slide on"><img src="fotograflar/markalar/kale-celik-kapi.jpg" alt="Kale çelik kapı" style="object-position:62% center"><figcaption><small>Çelik kapı</small>Kilit, barel ve ayar işleri</figcaption></figure>
-            <figure class="slide"><img src="fotograflar/17-kapak.jpg" alt="Cam kapıya kilit takılırken" loading="lazy"><figcaption><small>Yaptığımız işlerden</small>Cam kapı kilidi montajı</figcaption></figure>
+            <figure class="slide on"><img src="fotograflar/isler/cam-kapi-anahtar-takma.jpg" alt="Cam kapı kilidine anahtar takılırken" style="object-position:center 62%"><figcaption><small>Yaptığımız işlerden</small>Cam kapı kilidi montajı</figcaption></figure>
+            <figure class="slide"><img src="fotograflar/isler/usta-celik-kapi-kilidi.jpg" alt="Usta çelik kapının kilidinde çalışırken" loading="lazy" style="object-position:center 55%"><figcaption><small>Yaptığımız işlerden</small>Çelik kapı kilidi açma ve tamiri</figcaption></figure>
+            <figure class="slide"><img src="fotograflar/isler/celik-kapi-kilit-dilleri.jpg" alt="Çelik kapının kilit dilleri ve kolları" loading="lazy" style="object-position:center 45%"><figcaption><small>Yaptığımız işlerden</small>Çelik kapı kilit sistemi ve ayarı</figcaption></figure>
             <figure class="slide"><img src="fotograflar/markalar/yale-akilli-kilit.jpg" alt="Kapıda Yale akıllı kilit" loading="lazy" style="object-position:38% center"><figcaption><small>Elektronik kilit</small>Akıllı ve şifreli kilit montajı</figcaption></figure>
-            <figure class="slide"><img src="fotograflar/markalar/kale-celik-kapi-detay.jpg" alt="Çelik kapı dürbünü ve kapı detayı" loading="lazy"><figcaption><small>Çelik kapı</small>Dürbün, kol ve aksesuar</figcaption></figure>
-            <figure class="slide"><img src="fotograflar/04.jpg" alt="Dükkânda çoğaltılmış anahtarlar" loading="lazy"><figcaption><small>Dükkânımızdan</small>Anahtar çoğaltma</figcaption></figure>
+            <figure class="slide"><img src="fotograflar/isler/kapida-anahtar.jpg" alt="Çelik kapı kilidinde anahtar" loading="lazy" style="object-position:center 60%"><figcaption><small>Dükkânımızdan</small>Kapınıza birebir uyan anahtar</figcaption></figure>
           </div>
           <button class="ok geri" type="button" aria-label="Önceki fotoğraf"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
           <button class="ok ileri" type="button" aria-label="Sonraki fotoğraf"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
@@ -594,7 +596,7 @@
       <div class="svc-grid">
         <article class="svc big">
           <span class="flag">7/24 acil</span>
-          <div class="ph"><img src="fotograflar/02-kapak.jpg" alt="Çilingir kapı açarken" loading="lazy"></div>
+          <div class="ph"><img src="fotograflar/isler/celik-kapi-acma.jpg" alt="Çilingir çelik kapının kilidini açarken" loading="lazy" style="object-position:center 52%"></div>
           <div class="body">
             <h3>Kapı Açma</h3>
             <p>Kapıda kaldınız, anahtar içeride kaldı ya da kilit kırıldı mı? Ev, iş yeri ve çelik kapıları gece gündüz, mümkün olduğunca hasarsız açıyoruz.</p>
@@ -603,7 +605,7 @@
         </article>
 
         <article class="svc big brass">
-          <div class="ph"><img src="fotograflar/04.jpg" alt="Çoğaltılmış kapı anahtarları" loading="lazy"></div>
+          <div class="ph"><img src="fotograflar/isler/cam-kapi-anahtar-takma.jpg" alt="Kilide anahtar takılırken, elde anahtar destesi" loading="lazy" style="object-position:center 72%"></div>
           <div class="body">
             <h3>Anahtar Çoğaltma</h3>
             <p>Dükkânda birkaç dakika beklemeniz yeterli: ev, apartman, çelik kapı ve asma kilit anahtarlarınızın birebir uyumlu kopyası.</p>
@@ -630,7 +632,7 @@
         </article>
 
         <article class="svc">
-          <div class="ph"><img src="fotograflar/17-kapak.jpg" alt="Cam kapıya kilit takılırken" loading="lazy" style="object-fit:cover;padding:0;mix-blend-mode:normal"></div>
+          <div class="ph"><img src="fotograflar/isler/cam-kapi-kilit-anahtar.jpg" alt="Cam kapı kilidinde anahtar" loading="lazy" style="object-fit:cover;object-position:center 62%;padding:0;mix-blend-mode:normal"></div>
           <div class="body">
             <h3>Cam Kapı Kilidi</h3>
             <p>Mağaza ve ofis cam kapılarına Kale cam kapı kilidi montajı, değişimi ve tamiri.</p>
@@ -639,11 +641,11 @@
         </article>
 
         <article class="svc">
-          <div class="ph"><img src="fotograflar/markalar/kale-celik-kapi-detay.jpg" alt="Çelik kapı dürbünü" loading="lazy" style="object-fit:cover;padding:0;mix-blend-mode:normal"></div>
+          <div class="ph"><img src="fotograflar/isler/celik-kapi-kilit-dilleri.jpg" alt="Çelik kapının kilit dilleri ve kolları" loading="lazy" style="object-fit:cover;object-position:center 40%;padding:0;mix-blend-mode:normal"></div>
           <div class="body">
-            <h3>Çelik Kapı Aksesuarları</h3>
-            <p>Kapı dürbünü, kapı kolu, emniyet zinciri ve çelik kapı aksesuarlarının montajı ve değişimi.</p>
-            <div class="tags"><span>Dürbün</span><span>Kapı kolu</span><span>Zincir</span></div>
+            <h3>Çelik Kapı Ayarı ve Aksesuar</h3>
+            <p>Kapı ayarı, kilit dilleri, kapı kolu, dürbün ve emniyet zinciri montajı ve değişimi.</p>
+            <div class="tags"><span>Kapı ayarı</span><span>Kapı kolu</span><span>Dürbün</span></div>
           </div>
         </article>
 
@@ -725,14 +727,14 @@
 
       <div class="brand-grid">
         <div class="kale">
-          <img class="kale-bg" src="fotograflar/markalar/kale-celik-kapi.jpg" alt="" loading="lazy">
+          <img class="kale-bg" src="fotograflar/isler/celik-kapi-anahtar.jpg" alt="" loading="lazy">
           <div class="word">KALE<small>ÇELİK KAPI · KİLİT · BAREL</small></div>
           <p>Kale çelik kapıların kilit sistemi, barel ve güvenlik kartlı anahtar işleri; kapı ayarı, dürbün ve kol değişimi.</p>
           <div class="kale-prods">
             <figure><img src="fotograflar/markalar/kale-celik-kapi-kilidi.jpg" alt="Kale çelik kapı kilit sistemleri" loading="lazy"></figure>
             <figure><img src="fotograflar/29.jpg" alt="Kale çelik kapı bareli" loading="lazy"></figure>
             <figure><img src="fotograflar/33.jpg" alt="Kale güvenlik kartlı barel" loading="lazy"></figure>
-            <figure class="cover"><img src="fotograflar/markalar/kale-celik-kapi-detay.jpg" alt="Kale çelik kapı dürbünü" loading="lazy"></figure>
+            <figure><img src="fotograflar/42.jpg" alt="Kale barel ve anahtarları" loading="lazy"></figure>
           </div>
         </div>
         <div>
