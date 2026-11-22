@@ -25,7 +25,7 @@
 | 🎞️ **Kayan fotoğraflar** | Üstte 5 karelik, oklu ve noktalı, kendiliğinden kayan fotoğraf; telefonda parmakla kaydırılır |
 | 🔐 **10 hizmet kartı + 25 iş** | Kapı açma, anahtar çoğaltma, barel, çelik kapı kilidi ve aksesuarları, cam kapı kilidi… her biri kendi fotoğrafıyla |
 | 🏅 **Güvenceler** | Anahtarcılar ve Çilingirler Odası'na kayıtlı, yetkili servis, 2009'dan beri, kapıda kredi kartı |
-| 🚪 **Çelik kapı markaları** | Kale büyük kartta, Yale, Mul-T-Lock, DAF, Yuma fotoğraflı; görseller markaların resmî sitelerinden |
+| 🚪 **Çelik kapı markaları** | 8 markanın hepsi logolu (logolar dükkânın kendi marka afişinden); Kale büyük kartta, Yale, Mul-T-Lock, Keso, DAF, Yuma fotoğraflı |
 | 💬 **Gerçek yorumlar** | Google'daki yorumlardan 6 tanesi, müşteri isimleri gizli; 4,4 puana tıklayınca tüm yorumlar açılır |
 | ❓ **Sık sorulan sorular** | 8 soru; hem sayfada hem Google için yapılandırılmış veri (FAQPage) olarak |
 | 📞 **Tek dokunuşla arama** | Telefonda ekranın altında hep duran *Hemen Ara · WhatsApp · Yol Tarifi* çubuğu |
@@ -91,6 +91,7 @@ Bu site tek bir oturumda, Google Haritalar sayfasındaki birkaç satırlık bilg
 9. **Yeni tasarım** — petrol yeşili ve pirinç paleti; fotoğraflı hizmet kartları, oda ve yetkili servis rozetleri, fotoğraflarla orantılı marka bölümü, isimsiz Google yorumları, sık sorulan sorular ve arama motorları için hizmet bölgesi metni.
 10. **Oda ve kayan fotoğraflar** — siteye ilk girişte oda kaydı ekranı, üstte oda şeridi, oklu kayan fotoğraf ve oklarla kayan galeri; markalar bölümü çelik kapı odaklı hâle geldi, kumanda kopyalama çıkarıldı.
 11. **Kapıda kilit ve anahtar** — kapı fotoğrafları, dükkânın kendi kapı açma ve cam kapı videolarından alınan, kapıda kilit ve anahtarın göründüğü karelerle değiştirildi (`public/fotograflar/isler/`).
+12. **Logolar ve bölgeler** — markaların hepsine logo eklendi, Keso'ya anahtarlı silindir fotoğrafı kondu; hizmet bölgeleri Tatlısu, Atakent, Mehmet Akif, Atatürk, Şerifali ve Ataşehir olarak daraltıldı.
 
 ---
 
@@ -141,7 +142,8 @@ npm run deploy     # canlıya yükler
 | Sık sorulan sorular | `public/index.html` → `SSS` listesi |
 | Açılış ekranı | `public/index.html` → `#acilis` (süre: `setTimeout(kapat, 2600)`) |
 | Kayan fotoğraflar | `public/index.html` → `#kaydirici` içindeki `.slide`'lar |
-| Marka görselleri | `public/fotograflar/markalar/` |
+| Marka görselleri ve logolar | `public/fotograflar/markalar/`, `public/fotograflar/logolar/` |
+| Hizmet bölgeleri | `public/index.html` → `.areas` listesi, `areaServed`, SSS'deki bölge cevabı |
 | Yorumlar, markalar, hizmet bölgeleri | `public/index.html` → `#yorumlar`, `#markalar`, `.seo` bölümleri |
 
 ---

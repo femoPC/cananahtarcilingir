@@ -36,7 +36,7 @@
   },
   "geo": { "@type": "GeoCoordinates", "latitude": 40.9986236, "longitude": 29.1380394 },
   "hasMap": "https://www.google.com/maps/place/Can+Elektrik+%C3%87ilingir+Anahtar/@40.9986236,29.1380394,17z/data=!4m8!3m7!1s0x14cac8b2c312b943:0x23a247b76d6addaf!8m2!3d40.9986236!4d29.1380394!16s%2Fg%2F11b7q7n_09",
-  "areaServed": ["Tatlısu", "Ümraniye", "Esenşehir", "Parseller", "Necip Fazıl", "Yukarı Dudullu", "Aşağı Dudullu", "Ataşehir", "Sancaktepe", "Çekmeköy"],
+  "areaServed": ["Tatlısu", "Ümraniye", "Atakent", "Mehmet Akif", "Atatürk Mahallesi", "Şerifali", "Ataşehir"],
   "openingHoursSpecification": {
     "@type": "OpeningHoursSpecification",
     "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
@@ -302,6 +302,16 @@
   .bcard.wide{grid-column:span 2}
   .bcard.wide figure{aspect-ratio:21/8}
   .bnote{color:var(--muted);font-size:.85rem;margin-top:14px}
+  .bcard figure{position:relative}
+  .logo-rozet{position:absolute;left:10px;top:10px;z-index:1;height:48px;padding:6px 10px;background:#fff;border-radius:12px;
+    box-shadow:0 6px 16px rgba(12,34,40,.18);display:flex;align-items:center}
+  .bcard figure .logo-rozet img{height:36px;width:auto;padding:0;object-fit:contain;mix-blend-mode:normal;position:static;transform:none!important}
+  .bcard figure.sadece-logo{display:grid;place-items:center;background:
+    radial-gradient(circle at 75% 20%,rgba(217,164,65,.25),transparent 55%),linear-gradient(140deg,#fffdf8 0%,#efe3cb 100%)}
+  .bcard figure.sadece-logo .buyuk-logo{width:auto;height:58%;max-width:80%;object-fit:contain;padding:0;mix-blend-mode:multiply}
+  .sadece-logo .simge{position:absolute;right:12px;bottom:10px;display:flex;gap:6px;color:var(--brass-deep);opacity:.85}
+  .kale-logo{position:relative;z-index:2;align-self:flex-start;background:#fff;border-radius:14px;padding:6px 10px;margin-bottom:16px;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+  .kale-logo img{height:54px;width:auto;display:block}
 
   /* Yorumlar */
   .reviews{background:var(--grad-ink);color:#fff;position:relative;overflow:hidden}
@@ -454,6 +464,10 @@
     .gal-sayac{display:none}
     .kale-prods{grid-template-columns:repeat(4,1fr);gap:6px}
     .kale .word,.kale p{max-width:100%}
+    .logo-rozet{height:32px;padding:4px 7px;left:7px;top:7px;border-radius:9px}
+    .bcard figure .logo-rozet img{height:24px}
+    .bcard.wide .logo-rozet{height:40px}
+    .bcard.wide figure .logo-rozet img{height:30px}
     .kale::before{background:linear-gradient(180deg,rgba(12,34,40,.92) 0%,rgba(12,34,40,.7) 55%,rgba(12,34,40,.9) 100%)}
     .alljobs{padding:22px 20px}
   }
@@ -728,6 +742,7 @@
       <div class="brand-grid">
         <div class="kale">
           <img class="kale-bg" src="fotograflar/isler/celik-kapi-anahtar.jpg" alt="" loading="lazy">
+          <span class="kale-logo"><img src="fotograflar/logolar/kale.png" alt="Kale Kilit logosu"></span>
           <div class="word">KALE<small>ÇELİK KAPI · KİLİT · BAREL</small></div>
           <p>Kale çelik kapıların kilit sistemi, barel ve güvenlik kartlı anahtar işleri; kapı ayarı, dürbün ve kol değişimi.</p>
           <div class="kale-prods">
@@ -739,15 +754,15 @@
         </div>
         <div>
           <div class="others">
-            <div class="bcard wide"><figure class="cover"><img src="fotograflar/markalar/yale-akilli-kilit.jpg" alt="Çelik kapıda Yale akıllı kilit" loading="lazy" style="object-position:38% 40%"></figure><div><b>Yale</b><span>Çelik kapı bareli ve akıllı kilit</span></div></div>
-            <div class="bcard"><figure class="cover"><img src="fotograflar/markalar/mul-t-lock-anahtar.jpg" alt="Mul-T-Lock yüksek güvenlikli anahtarlar" loading="lazy"></figure><div><b>Mul-T-Lock</b><span>Yüksek güvenlikli barel</span></div></div>
-            <div class="bcard"><figure><img src="fotograflar/markalar/daf-celik-kapi-kilidi.jpg" alt="DAF çelik kapı kilidi" loading="lazy"></figure><div><b>DAF Kilit</b><span>Çelik kapı kilidi</span></div></div>
-            <div class="bcard"><figure><img src="fotograflar/markalar/yuma-barel.jpg" alt="Yuma barel" loading="lazy"></figure><div><b>Yuma Kilit</b><span>Barel ve gömme kilit</span></div></div>
-            <div class="bchip"><b>Keso</b><span>Çelik kapı bareli</span></div>
-            <div class="bchip"><b>İTO Kilit</b><span>Çelik kapı kilidi</span></div>
-            <div class="bchip"><b>Rana</b><span>Kilit ve aksesuar</span></div>
+            <div class="bcard wide"><figure class="cover"><img src="fotograflar/markalar/yale-akilli-kilit.jpg" alt="Çelik kapıda Yale akıllı kilit" loading="lazy" style="object-position:38% 40%"><span class="logo-rozet"><img src="fotograflar/logolar/yale.png" alt="Yale logosu"></span></figure><div><b>Yale</b><span>Çelik kapı bareli ve akıllı kilit</span></div></div>
+            <div class="bcard"><figure class="cover"><img src="fotograflar/markalar/mul-t-lock-anahtar.jpg" alt="Mul-T-Lock yüksek güvenlikli anahtarlar" loading="lazy"><span class="logo-rozet"><img src="fotograflar/logolar/mul-t-lock.png" alt="Mul-T-Lock logosu"></span></figure><div><b>Mul-T-Lock</b><span>Yüksek güvenlikli barel</span></div></div>
+            <div class="bcard"><figure class="cover"><img src="fotograflar/markalar/keso-silindir.jpg" alt="Keso silindir ve anahtarı" loading="lazy"><span class="logo-rozet"><img src="fotograflar/logolar/keso.png" alt="Keso logosu"></span></figure><div><b>Keso</b><span>Çelik kapı bareli</span></div></div>
+            <div class="bcard"><figure><img src="fotograflar/markalar/daf-celik-kapi-kilidi.jpg" alt="DAF çelik kapı kilidi" loading="lazy"><span class="logo-rozet"><img src="fotograflar/logolar/daf.png" alt="DAF Kilit logosu"></span></figure><div><b>DAF Kilit</b><span>Çelik kapı kilidi</span></div></div>
+            <div class="bcard"><figure><img src="fotograflar/markalar/yuma-barel.jpg" alt="Yuma barel" loading="lazy"><span class="logo-rozet"><img src="fotograflar/logolar/yuma.png" alt="Yuma Kilit logosu"></span></figure><div><b>Yuma Kilit</b><span>Barel ve gömme kilit</span></div></div>
+            <div class="bcard"><figure class="sadece-logo"><img class="buyuk-logo" src="fotograflar/logolar/ito.png" alt="İTO Kilit logosu" loading="lazy"><span class="simge" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4.5"/><path d="M11.2 11.8 20 3M16 7l3 3M13.5 9.5l2 2"/></svg><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></span></figure><div><b>İTO Kilit</b><span>Çelik kapı kilidi ve barel</span></div></div>
+            <div class="bcard"><figure class="sadece-logo"><img class="buyuk-logo" src="fotograflar/logolar/rana.png" alt="Rana logosu" loading="lazy"><span class="simge" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4.5"/><path d="M11.2 11.8 20 3M16 7l3 3M13.5 9.5l2 2"/></svg><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></span></figure><div><b>Rana</b><span>Kilit, barel ve aksesuar</span></div></div>
           </div>
-          <p class="bnote">Marka görselleri firmaların resmî sitelerinden alınmıştır. Markalar ilgili firmalara aittir; burada yalnızca çalıştığımız ürünleri göstermek için anılmıştır.</p>
+          <p class="bnote">Logolar ve marka görselleri dükkânımızın marka afişinden ve firmaların resmî sitelerinden alınmıştır. Markalar ilgili firmalara aittir; burada yalnızca çalıştığımız ürünleri göstermek için anılmıştır.</p>
         </div>
       </div>
     </div>
@@ -937,11 +952,9 @@
       </div>
       <div>
         <h2>Hizmet verdiğimiz bölgeler</h2>
-        <p>Dükkânımız Tatlısu'da. Ümraniye'nin tüm mahallelerine ve yakın ilçelere geliyoruz:</p>
+        <p>Dükkânımız Tatlısu'da. Tatlısu ve çevresindeki mahallelere geliyoruz:</p>
         <ul class="areas">
-          <li>Tatlısu</li><li>Esenşehir</li><li>Parseller</li><li>Necip Fazıl</li><li>Atakent</li><li>Madenler</li>
-          <li>Yukarı Dudullu</li><li>Aşağı Dudullu</li><li>Esenevler</li><li>Namık Kemal</li><li>İnkılap</li><li>Ihlamurkuyu</li>
-          <li>Çakmak</li><li>Ataşehir</li><li>Sancaktepe</li><li>Çekmeköy</li>
+          <li>Tatlısu</li><li>Atakent</li><li>Mehmet Akif</li><li>Atatürk Mahallesi</li><li>Şerifali</li><li>Ataşehir</li>
         </ul>
       </div>
     </div>
@@ -1025,7 +1038,7 @@ const SSS = [
   ['Anahtarımı kaybettim, kilidi değiştirmem gerekir mi?', 'Kaybolan anahtar başkasının eline geçmiş olabilir. Güvenliğiniz için bareli (göbeği) değiştirmenizi öneririz; çelik kapılarda bu işlem kısa sürer.'],
   ['Çelik kapımın kilidi sıkışıyor, komple değişmesi mi gerekir?', 'Çoğu zaman gerekmez. Kapı ayarı, pim ya da barel değişimiyle çözülebilir. Önce bakar, gerekeni söyleriz.'],
   ['Kredi kartı geçerli mi?', 'Evet, nakit ya da kredi kartıyla ödeme yapabilirsiniz.'],
-  ['Hangi bölgelere geliyorsunuz?', 'Tatlısu başta olmak üzere Ümraniye\'nin tüm mahallelerine; Ataşehir, Sancaktepe ve Çekmeköy\'e de geliyoruz.']
+  ['Hangi bölgelere geliyorsunuz?', 'Tatlısu başta olmak üzere Ümraniye\'de Atakent, Mehmet Akif, Atatürk ve Şerifali mahallelerine; Ataşehir\'e de geliyoruz.']
 ];
 const sssEl = document.getElementById('sssListe');
 SSS.forEach(([q, a], i) => {
