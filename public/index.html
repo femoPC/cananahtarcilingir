@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ümraniye Çilingir ve Anahtarcı 7/24 | Can Elektrik Çilingir Anahtar – Tatlısu</title>
-<meta name="description" content="Ümraniye Tatlısu'da 2009'dan beri 7/24 çilingir: kapı açma, anahtar çoğaltma, barel ve kilit değişimi, çelik kapı kilit tamiri, cam kapı kilidi, kumanda kopyalama. Odaya kayıtlı. 0532 381 02 12">
+<meta name="description" content="Ümraniye Tatlısu'da 2009'dan beri 7/24 çilingir: kapı açma, anahtar çoğaltma, barel ve kilit değişimi, çelik kapı kilit tamiri, cam kapı kilidi. Odaya kayıtlı. 0532 381 02 12">
 <link rel="canonical" href="https://cananahtarcilingir.com/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:title" content="Can Elektrik Çilingir Anahtar | Ümraniye 7/24 Çilingir ve Anahtarcı">
-<meta property="og:description" content="Kapı açma, anahtar çoğaltma, barel ve kilit değişimi, cam kapı kilidi, kumanda kopyalama. Tatlısu, Ümraniye · 0532 381 02 12">
+<meta property="og:description" content="Kapı açma, anahtar çoğaltma, barel ve kilit değişimi, çelik kapı kilidi, cam kapı kilidi. Tatlısu, Ümraniye · 0532 381 02 12">
 <meta property="og:url" content="https://cananahtarcilingir.com/">
 <meta property="og:image" content="https://cananahtarcilingir.com/fotograflar/01.jpg">
 <meta name="theme-color" content="#0c2228">
@@ -52,7 +52,6 @@
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Barel (göbek) değişimi" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Çelik kapı kilit tamiri" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Cam kapı kilidi montajı" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Kumanda kopyalama" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Elektronik ve şifreli kilit montajı" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Kapı kapatıcı montajı" } }
     ]
@@ -136,17 +135,59 @@
   @keyframes nabiz{0%{box-shadow:0 0 0 0 rgba(46,204,113,.55)}70%{box-shadow:0 0 0 9px rgba(46,204,113,0)}100%{box-shadow:0 0 0 0 rgba(46,204,113,0)}}
 
   .hero-art{position:relative;height:480px}
-  .ha-main{position:absolute;right:0;top:0;width:72%;height:100%;border-radius:26px;overflow:hidden;
+  .ha-main{position:absolute;right:0;top:0;width:88%;height:100%;border-radius:26px;overflow:hidden;
     box-shadow:0 30px 70px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.12)}
-  .ha-main img{width:100%;height:100%;object-fit:cover;display:block}
-  .ha-main::after{content:"";position:absolute;inset:0;background:
+  /* Kayan fotoğraflar */
+  .track{display:flex;height:100%;transition:transform .8s cubic-bezier(.22,.7,.2,1);touch-action:pan-y}
+  .slide{position:relative;flex:0 0 100%;height:100%;margin:0;overflow:hidden}
+  .slide img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.08);transition:transform 6s ease-out}
+  .slide.on img{transform:scale(1)}
+  .slide::after{content:"";position:absolute;inset:0;background:
     linear-gradient(200deg,rgba(217,164,65,.28) 0%,rgba(217,164,65,0) 40%),var(--grad-photo)}
-  .ha-main figcaption{position:absolute;left:20px;right:20px;bottom:18px;z-index:1;font-weight:700;font-size:1.05rem;text-align:right}
-  .ha-main figcaption small{display:block;font-weight:500;color:var(--brass-2);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase}
+  .slide figcaption{position:absolute;left:20px;right:20px;bottom:40px;z-index:1;font-weight:700;font-size:1.05rem;text-align:right;line-height:1.35}
+  .slide figcaption small{display:block;font-weight:600;color:var(--brass-2);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase}
+  .dots{position:absolute;right:20px;bottom:16px;z-index:2;display:flex;gap:6px}
+  .dots button{width:8px;height:8px;border-radius:999px;border:0;padding:0;background:rgba(255,255,255,.45);cursor:pointer;transition:width .3s,background .3s}
+  .dots button.on{width:24px;background:var(--brass-2)}
+  /* Ok düğmeleri (kayan fotoğraf ve galeri) */
+  .ok{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(12,34,40,.45);color:#fff;
+    display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(6px);transition:background .2s,transform .2s,border-color .2s}
+  .ok:hover{background:var(--brass);border-color:var(--brass);color:var(--ink);transform:scale(1.06)}
+  .ok:disabled{opacity:.35;cursor:default;transform:none;background:rgba(12,34,40,.3);color:#fff;border-color:rgba(255,255,255,.25)}
+  .ha-main .ok{position:absolute;top:50%;margin-top:-23px;z-index:3}
+  .ha-main .ok.geri{left:14px}
+  .ha-main .ok.ileri{right:14px}
+
+  /* Oda kaydı şeridi (hero) */
+  .ust-satir{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .oda-serit{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,rgba(243,205,120,.2),rgba(217,164,65,.08));
+    border:1px solid rgba(243,205,120,.5);border-radius:999px;padding:5px 16px 5px 5px;color:#fff}
+  .oda-serit img{width:34px;height:34px;border-radius:50%;background:#fff;padding:1px;object-fit:cover}
+  .oda-serit b{display:block;font-size:.86rem;line-height:1.15}
+  .oda-serit small{display:block;font-size:.72rem;color:var(--brass-2);line-height:1.2}
+
+  /* Açılış ekranı: odaya kayıtlıyız */
+  .acilis{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px;text-align:center;color:#fff;cursor:pointer;
+    background:radial-gradient(600px 400px at 50% 35%,rgba(217,164,65,.22),transparent 70%),var(--grad-ink);transition:opacity .6s,visibility .6s}
+  .acilis[hidden]{display:none}
+  .acilis.kapan{opacity:0;visibility:hidden}
+  .acilis-ic{max-width:520px;display:flex;flex-direction:column;align-items:center}
+  .acilis .muhur{width:156px;height:156px;border-radius:50%;background:#fff;padding:6px;object-fit:cover;
+    box-shadow:0 0 0 6px rgba(217,164,65,.45),0 0 0 16px rgba(217,164,65,.14),0 30px 60px rgba(0,0,0,.45);
+    animation:muhur .9s cubic-bezier(.2,.8,.25,1.25) both}
+  @keyframes muhur{from{transform:scale(.55) rotate(-14deg);opacity:0}to{transform:none;opacity:1}}
+  .acilis .rozet{margin-top:28px;font-size:.74rem;letter-spacing:.2em;font-weight:800;color:var(--brass-2);text-transform:uppercase;animation:yuksel .7s .35s both}
+  .acilis h2{font-size:clamp(1.35rem,4.4vw,1.9rem);line-height:1.25;letter-spacing:-.02em;margin:10px 0 12px;animation:yuksel .7s .5s both}
+  .acilis p{color:var(--on-ink-2);animation:yuksel .7s .65s both}
+  .acilis .cizgi{width:180px;height:3px;border-radius:3px;background:rgba(255,255,255,.12);margin-top:26px;overflow:hidden}
+  .acilis .cizgi i{display:block;height:100%;width:100%;background:var(--grad-brass);transform-origin:left;animation:dol 2.6s linear both}
+  .acilis .gec{margin-top:16px;font-size:.85rem;color:var(--on-ink-2)}
+  @keyframes yuksel{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  @keyframes dol{from{transform:scaleX(0)}to{transform:scaleX(1)}}
   .ha-prod{position:absolute;left:0;bottom:96px;width:48%;aspect-ratio:4/3;border-radius:20px;overflow:hidden;background:var(--grad-soft);
     box-shadow:0 24px 50px rgba(0,0,0,.4);border:4px solid rgba(255,255,255,.9)}
   .ha-prod img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;padding:10px}
-  .ha-badge{position:absolute;left:6%;top:34px;background:#fff;color:var(--ink);border-radius:16px;padding:12px 16px;
+  .ha-badge{position:absolute;left:0;bottom:70px;z-index:4;background:#fff;color:var(--ink);border-radius:16px;padding:12px 16px;
     box-shadow:0 18px 40px rgba(0,0,0,.35);display:flex;align-items:center;gap:12px}
   .ha-badge .big{font-size:1.7rem;font-weight:800;letter-spacing:-.03em;line-height:1}
   .ha-badge .st{color:var(--brass);letter-spacing:2px;font-size:.9rem;line-height:1}
@@ -232,8 +273,13 @@
   .brand-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;margin-top:36px}
   .kale{position:relative;border-radius:24px;overflow:hidden;background:var(--grad-ink);color:#fff;padding:32px;min-height:360px;
     display:flex;flex-direction:column}
-  .kale::before{content:"";position:absolute;right:-120px;top:-120px;width:380px;height:380px;border-radius:50%;
-    background:radial-gradient(circle,rgba(217,164,65,.35),transparent 65%)}
+  .kale .kale-bg{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;object-position:70% center}
+  .kale > :not(.kale-bg){z-index:2}
+  .kale::before{content:"";position:absolute;inset:0;z-index:1;background:
+    linear-gradient(90deg,rgba(12,34,40,.96) 0%,rgba(12,34,40,.82) 45%,rgba(12,34,40,.25) 100%),
+    linear-gradient(0deg,rgba(12,34,40,.85) 0%,rgba(12,34,40,0) 45%)}
+  .kale .word,.kale p{max-width:62%}
+  .kale-prods figure.cover img{object-fit:cover;padding:0;mix-blend-mode:normal}
   .kale .word{position:relative;font-size:clamp(2.6rem,6vw,3.6rem);font-weight:900;letter-spacing:.04em;line-height:1;
     background:var(--grad-brass);-webkit-background-clip:text;background-clip:text;color:transparent}
   .kale .word small{display:block;font-size:.95rem;letter-spacing:.2em;color:var(--on-ink-2);-webkit-text-fill-color:var(--on-ink-2);margin-top:8px;font-weight:700}
@@ -242,11 +288,19 @@
   .kale-prods figure{aspect-ratio:1;border-radius:14px;background:var(--grad-soft);overflow:hidden}
   .kale-prods img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;padding:6px}
   .others{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;align-content:start}
-  .bchip{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px;display:flex;flex-direction:column;gap:2px}
+  .bchip{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px;display:flex;flex-direction:column;justify-content:center;gap:2px}
   .bchip b{font-size:1.25rem;letter-spacing:.02em;font-weight:900;color:var(--ink)}
   .bchip span{font-size:.82rem;color:var(--muted)}
-  .bchip.wide{grid-column:span 2;flex-direction:row;align-items:center;gap:16px}
-  .bchip.wide img{width:84px;height:64px;object-fit:cover;border-radius:10px}
+  .bcard{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+  .bcard figure{aspect-ratio:16/9;background:var(--grad-soft);overflow:hidden}
+  .bcard figure img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;padding:8px;display:block;transition:transform .35s}
+  .bcard figure.cover img{object-fit:cover;padding:0;mix-blend-mode:normal}
+  .bcard:hover figure img{transform:scale(1.05)}
+  .bcard > div{padding:12px 16px 14px;display:flex;flex-direction:column;gap:1px}
+  .bcard b{font-size:1.1rem;letter-spacing:.02em;font-weight:900;color:var(--ink)}
+  .bcard span{font-size:.82rem;color:var(--muted)}
+  .bcard.wide{grid-column:span 2}
+  .bcard.wide figure{aspect-ratio:21/8}
   .bnote{color:var(--muted);font-size:.85rem;margin-top:14px}
 
   /* Yorumlar */
@@ -290,9 +344,18 @@
   .urgent a{color:var(--brass-2);font-weight:800;white-space:nowrap}
   .note{color:var(--muted);font-size:.88rem;margin-top:14px}
 
-  /* Galeri */
-  .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:30px}
-  .gallery button{position:relative;border:0;padding:0;cursor:zoom-in;border-radius:16px;overflow:hidden;background:var(--grad-soft);aspect-ratio:1}
+  /* Galeri: oklarla kayan iki sıra */
+  .gal-ust{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+  .gal-oklar{display:flex;align-items:center;gap:10px}
+  .gal-oklar .ok{border-color:var(--line);background:var(--card);color:var(--ink);backdrop-filter:none}
+  .gal-oklar .ok:disabled{background:var(--card);color:var(--ink);border-color:var(--line)}
+  .gal-sayac{font-size:.88rem;color:var(--muted);font-variant-numeric:tabular-nums;min-width:62px;text-align:right}
+  .gallery{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-auto-columns:calc((100% - 36px) / 4);gap:12px;margin-top:26px;
+    overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;overscroll-behavior-x:contain}
+  .gallery::-webkit-scrollbar{display:none}
+  .gallery button{position:relative;border:0;padding:0;cursor:zoom-in;border-radius:16px;overflow:hidden;background:var(--grad-soft);aspect-ratio:1;scroll-snap-align:start}
+  .gal-ilerleme{height:3px;border-radius:3px;background:var(--line);margin-top:18px;overflow:hidden}
+  .gal-ilerleme i{display:block;height:100%;width:0;background:var(--grad-brass);border-radius:3px;transition:width .3s}
   .gallery img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
   .gallery button::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(12,34,40,.45));opacity:0;transition:opacity .25s}
   .gallery button:hover::after{opacity:1}
@@ -380,13 +443,16 @@
     .svc .tags{display:none}
     .svc.big .tags{display:flex}
     .points,.seo-grid{grid-template-columns:1fr}
-    .gallery{grid-template-columns:repeat(3,1fr);gap:8px}
+    .gallery{grid-auto-columns:calc((100% - 16px) / 3);gap:8px}
     .dock{display:flex}
   }
   @media (max-width:560px){
     .trust-grid,.rev-grid{grid-template-columns:1fr}
-    .gallery{grid-template-columns:repeat(2,1fr)}
+    .gallery{grid-auto-columns:calc((100% - 8px) / 2.3)}
+    .gal-sayac{display:none}
     .kale-prods{grid-template-columns:repeat(4,1fr);gap:6px}
+    .kale .word,.kale p{max-width:100%}
+    .kale::before{background:linear-gradient(180deg,rgba(12,34,40,.92) 0%,rgba(12,34,40,.7) 55%,rgba(12,34,40,.9) 100%)}
     .alljobs{padding:22px 20px}
   }
   @media (min-width:861px){body{padding-bottom:0}}
@@ -394,6 +460,31 @@
 </style>
 </head>
 <body>
+
+<!-- Açılış ekranı: siteye ilk girişte (oturum başına bir kez) 2,5 sn görünür; dokununca hemen kapanır -->
+<div class="acilis" id="acilis" hidden role="dialog" aria-label="Odaya kayıtlı esnaf">
+  <div class="acilis-ic">
+    <img class="muhur" src="fotograflar/49.jpg" alt="İstanbul Anahtarcılar ve Çilingirler Esnaf ve Sanatkârlar Odası logosu">
+    <span class="rozet">Resmî kayıtlı esnaf</span>
+    <h2>İstanbul Anahtarcılar ve Çilingirler Esnaf ve Sanatkârlar Odası'na kayıtlıyız</h2>
+    <p>Can Elektrik Çilingir Anahtar · 2009'dan beri Tatlısu, Ümraniye</p>
+    <div class="cizgi"><i></i></div>
+    <span class="gec">Siteye geçmek için dokunun</span>
+  </div>
+</div>
+<script>
+(() => {
+  const el = document.getElementById('acilis');
+  let goruldu = false;
+  try { goruldu = sessionStorage.getItem('acilis') === '1'; sessionStorage.setItem('acilis', '1'); } catch (e) {}
+  if (goruldu) return;
+  el.hidden = false;
+  const kapat = () => { el.classList.add('kapan'); setTimeout(() => el.remove(), 700); };
+  el.addEventListener('click', kapat);
+  addEventListener('keydown', e => { if (e.key === 'Escape') kapat(); }, { once: true });
+  setTimeout(kapat, 2600);
+})();
+</script>
 
 <header>
   <div class="wrap bar">
@@ -422,7 +513,10 @@
   <div class="hero">
     <div class="wrap hero-grid">
       <div>
-        <a class="pill" data-yorum target="_blank" rel="noopener" aria-label="Google'daki 42 yorumu oku">★ <b>4,4</b> · Google'da 42 yorum <span class="arrow" aria-hidden="true">→</span></a>
+        <div class="ust-satir">
+          <div class="oda-serit"><img src="fotograflar/49.jpg" alt="İstanbul Anahtarcılar ve Çilingirler Odası logosu" width="34" height="34"><span><b>Odaya kayıtlı esnaf</b><small>İstanbul Anahtarcılar ve Çilingirler Odası</small></span></div>
+          <a class="pill" data-yorum target="_blank" rel="noopener" aria-label="Google'daki 42 yorumu oku">★ <b>4,4</b> · Google'da 42 yorum <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
         <h1>Ümraniye'de <em>7/24 çilingir</em> ve anahtarcı.</h1>
         <p class="lead">Kapıda mı kaldınız, kilit mi değişecek, anahtar mı çoğaltılacak? 2009'dan beri Tatlısu'daki dükkânımızdan gece gündüz, temiz işçilikle hizmet veriyoruz.</p>
         <div class="cta">
@@ -441,14 +535,21 @@
         <p class="live" id="canli" hidden><span class="dot" aria-hidden="true"></span><span>Sitemiz bugün <b id="canliSayi"></b> kez ziyaret edildi</span></p>
       </div>
 
-      <div class="hero-art" aria-hidden="true">
-        <figure class="ha-main">
-          <img src="fotograflar/17-kapak.jpg" alt="">
-          <figcaption><small>Yaptığımız işlerden</small>Cam kapı kilidi montajı</figcaption>
-        </figure>
-        <figure class="ha-prod"><img src="fotograflar/26.jpg" alt=""></figure>
-        <div class="ha-badge"><span class="big">4,4</span><span><span class="st">★★★★★</span><small>Google · 42 yorum</small></span></div>
-        <div class="ha-tag">7/24 açığız</div>
+      <div class="hero-art">
+        <div class="ha-main" id="kaydirici" role="region" aria-roledescription="carousel" aria-label="Yaptığımız işlerden fotoğraflar">
+          <div class="track">
+            <figure class="slide on"><img src="fotograflar/markalar/kale-celik-kapi.jpg" alt="Kale çelik kapı" style="object-position:62% center"><figcaption><small>Çelik kapı</small>Kilit, barel ve ayar işleri</figcaption></figure>
+            <figure class="slide"><img src="fotograflar/17-kapak.jpg" alt="Cam kapıya kilit takılırken" loading="lazy"><figcaption><small>Yaptığımız işlerden</small>Cam kapı kilidi montajı</figcaption></figure>
+            <figure class="slide"><img src="fotograflar/markalar/yale-akilli-kilit.jpg" alt="Kapıda Yale akıllı kilit" loading="lazy" style="object-position:38% center"><figcaption><small>Elektronik kilit</small>Akıllı ve şifreli kilit montajı</figcaption></figure>
+            <figure class="slide"><img src="fotograflar/markalar/kale-celik-kapi-detay.jpg" alt="Çelik kapı dürbünü ve kapı detayı" loading="lazy"><figcaption><small>Çelik kapı</small>Dürbün, kol ve aksesuar</figcaption></figure>
+            <figure class="slide"><img src="fotograflar/04.jpg" alt="Dükkânda çoğaltılmış anahtarlar" loading="lazy"><figcaption><small>Dükkânımızdan</small>Anahtar çoğaltma</figcaption></figure>
+          </div>
+          <button class="ok geri" type="button" aria-label="Önceki fotoğraf"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+          <button class="ok ileri" type="button" aria-label="Sonraki fotoğraf"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+          <div class="dots" aria-label="Fotoğraf seç"></div>
+        </div>
+        <div class="ha-badge" aria-hidden="true"><span class="big">4,4</span><span><span class="st">★★★★★</span><small>Google · 42 yorum</small></span></div>
+        <div class="ha-tag" aria-hidden="true">7/24 açığız</div>
       </div>
     </div>
   </div>
@@ -520,7 +621,7 @@
         </article>
 
         <article class="svc">
-          <div class="ph"><img src="fotograflar/22.jpg" alt="Çelik kapı bareli, anahtarları ve vidası" loading="lazy"></div>
+          <div class="ph"><img src="fotograflar/markalar/kale-celik-kapi-kilidi.jpg" alt="Kale çelik kapı kilit sistemleri" loading="lazy"></div>
           <div class="body">
             <h3>Çelik Kapı Kilit Tamiri</h3>
             <p>Sıkışan kilit, düşen dil, ayarı bozulan kapı. Çoğu zaman komple değişim gerekmeden tamir.</p>
@@ -538,11 +639,11 @@
         </article>
 
         <article class="svc">
-          <div class="ph coral"><span class="glyph"><svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="3"/><circle cx="12" cy="8" r="1.6"/><path d="M10 13h4M10 16h4"/></svg></span></div>
+          <div class="ph"><img src="fotograflar/markalar/kale-celik-kapi-detay.jpg" alt="Çelik kapı dürbünü" loading="lazy" style="object-fit:cover;padding:0;mix-blend-mode:normal"></div>
           <div class="body">
-            <h3>Kumanda Kopyalama</h3>
-            <p>Otopark, bariyer, garaj ve kepenk kumandaları çoğaltılır; kumanda pili değiştirilir.</p>
-            <div class="tags"><span>Garaj</span><span>Kepenk</span><span>Bariyer</span></div>
+            <h3>Çelik Kapı Aksesuarları</h3>
+            <p>Kapı dürbünü, kapı kolu, emniyet zinciri ve çelik kapı aksesuarlarının montajı ve değişimi.</p>
+            <div class="tags"><span>Dürbün</span><span>Kapı kolu</span><span>Zincir</span></div>
           </div>
         </article>
 
@@ -603,10 +704,9 @@
           <li>Alüminyum kapı kilidi</li>
           <li>Elektronik kilit</li>
           <li>Şifreli ve kartlı kilit</li>
-          <li>Kumanda kopyalama</li>
-          <li>Garaj ve kepenk kumandası</li>
-          <li>Otopark ve bariyer kumandası</li>
-          <li>Kumanda pili değişimi</li>
+          <li>Çelik kapı kilit sistemi</li>
+          <li>Kapı dürbünü</li>
+          <li>Akıllı kilit montajı</li>
           <li>Kapı kapatıcı montajı</li>
           <li>Kapı zinciri ve emniyet aparatı</li>
           <li>Kapı ve pencere emniyet sistemleri</li>
@@ -620,31 +720,32 @@
   <section class="brands" id="markalar">
     <div class="wrap">
       <span class="eyebrow">Markalar</span>
-      <h2 class="title">Çalıştığımız markalar</h2>
-      <p class="sub">Dükkânımızdaki ürünlerin ve yaptığımız işlerin büyük kısmı Kale. Bunun yanında Türkiye'de en çok kullanılan kilit markalarının hepsiyle çalışıyoruz.</p>
+      <h2 class="title">Çelik kapıda çalıştığımız markalar</h2>
+      <p class="sub">Çelik kapı kilidi, barel ve anahtar işlerinin büyük kısmı Kale. Bunun yanında çelik kapılarda en çok kullanılan kilit ve barel markalarının hepsiyle çalışıyoruz.</p>
 
       <div class="brand-grid">
         <div class="kale">
-          <div class="word">KALE<small>KİLİT · BAREL · ANAHTAR</small></div>
-          <p>Çelik kapı barelleri, güvenlik kartlı anahtarlar, asma kilitler, elektronik ve cam kapı kilitleri. Galerimizdeki ürünlerin çoğu Kale.</p>
+          <img class="kale-bg" src="fotograflar/markalar/kale-celik-kapi.jpg" alt="" loading="lazy">
+          <div class="word">KALE<small>ÇELİK KAPI · KİLİT · BAREL</small></div>
+          <p>Kale çelik kapıların kilit sistemi, barel ve güvenlik kartlı anahtar işleri; kapı ayarı, dürbün ve kol değişimi.</p>
           <div class="kale-prods">
-            <figure><img src="fotograflar/29.jpg" alt="Kale barel" loading="lazy"></figure>
+            <figure><img src="fotograflar/markalar/kale-celik-kapi-kilidi.jpg" alt="Kale çelik kapı kilit sistemleri" loading="lazy"></figure>
+            <figure><img src="fotograflar/29.jpg" alt="Kale çelik kapı bareli" loading="lazy"></figure>
             <figure><img src="fotograflar/33.jpg" alt="Kale güvenlik kartlı barel" loading="lazy"></figure>
-            <figure><img src="fotograflar/32.jpg" alt="Kale elektronik kilit" loading="lazy"></figure>
-            <figure><img src="fotograflar/42.jpg" alt="Kale barel ve anahtarları" loading="lazy"></figure>
+            <figure class="cover"><img src="fotograflar/markalar/kale-celik-kapi-detay.jpg" alt="Kale çelik kapı dürbünü" loading="lazy"></figure>
           </div>
         </div>
         <div>
           <div class="others">
-            <div class="bchip wide"><img src="fotograflar/62.jpg" alt="Yale şifreli anahtar kutusu" loading="lazy"><div><b>Yale</b><br><span>Barel, kilit ve anahtar kutusu</span></div></div>
-            <div class="bchip"><b>Mul-T-Lock</b><span>Yüksek güvenlikli barel</span></div>
-            <div class="bchip"><b>Keso</b><span>Barel ve anahtar</span></div>
-            <div class="bchip"><b>İTO Kilit</b><span>Kapı kilitleri</span></div>
-            <div class="bchip"><b>DAF Kilit</b><span>Kapı kilitleri</span></div>
-            <div class="bchip"><b>Yuma Kilit</b><span>Kilit ve barel</span></div>
+            <div class="bcard wide"><figure class="cover"><img src="fotograflar/markalar/yale-akilli-kilit.jpg" alt="Çelik kapıda Yale akıllı kilit" loading="lazy" style="object-position:38% 40%"></figure><div><b>Yale</b><span>Çelik kapı bareli ve akıllı kilit</span></div></div>
+            <div class="bcard"><figure class="cover"><img src="fotograflar/markalar/mul-t-lock-anahtar.jpg" alt="Mul-T-Lock yüksek güvenlikli anahtarlar" loading="lazy"></figure><div><b>Mul-T-Lock</b><span>Yüksek güvenlikli barel</span></div></div>
+            <div class="bcard"><figure><img src="fotograflar/markalar/daf-celik-kapi-kilidi.jpg" alt="DAF çelik kapı kilidi" loading="lazy"></figure><div><b>DAF Kilit</b><span>Çelik kapı kilidi</span></div></div>
+            <div class="bcard"><figure><img src="fotograflar/markalar/yuma-barel.jpg" alt="Yuma barel" loading="lazy"></figure><div><b>Yuma Kilit</b><span>Barel ve gömme kilit</span></div></div>
+            <div class="bchip"><b>Keso</b><span>Çelik kapı bareli</span></div>
+            <div class="bchip"><b>İTO Kilit</b><span>Çelik kapı kilidi</span></div>
             <div class="bchip"><b>Rana</b><span>Kilit ve aksesuar</span></div>
           </div>
-          <p class="bnote">Markalar ilgili firmalara aittir; burada yalnızca çalıştığımız ürünleri göstermek için anılmıştır.</p>
+          <p class="bnote">Marka görselleri firmaların resmî sitelerinden alınmıştır. Markalar ilgili firmalara aittir; burada yalnızca çalıştığımız ürünleri göstermek için anılmıştır.</p>
         </div>
       </div>
     </div>
@@ -691,8 +792,8 @@
         </figure>
         <figure class="rev">
           <div class="st" aria-label="5 yıldız">★★★★★</div>
-          <blockquote>Aracımın kumanda pilini değiştirmek için gittim. Gerçekten esnaf arkadaş; ilgi, alaka, güler yüzlü hizmet. Allah böyle esnafların sayısını artırsın.</blockquote>
-          <footer><span class="g">G</span>Google yorumu · Kumanda</footer>
+          <blockquote>İşinin ehli bir usta. Kısa sürede hemen çözüm buldu. Teşekkürler.</blockquote>
+          <footer><span class="g">G</span>Google yorumu</footer>
         </figure>
         <figure class="rev">
           <div class="st" aria-label="5 yıldız">★★★★★</div>
@@ -753,10 +854,20 @@
 
   <section id="galeri" hidden>
     <div class="wrap">
-      <span class="eyebrow">Galeri</span>
-      <h2 class="title">Dükkândan ve işlerimizden</h2>
-      <p class="sub">Kilitler, bareller, anahtarlar ve sahadan kareler. Videoları sayfada izleyebilirsiniz.</p>
+      <div class="gal-ust">
+        <div>
+          <span class="eyebrow">Galeri</span>
+          <h2 class="title">Dükkândan ve işlerimizden</h2>
+          <p class="sub">Kilitler, bareller, anahtarlar ve sahadan kareler. Oklarla kaydırın, büyütmek için fotoğrafa dokunun.</p>
+        </div>
+        <div class="gal-oklar">
+          <span class="gal-sayac" id="galSayac"></span>
+          <button class="ok" type="button" id="galGeri" aria-label="Önceki fotoğraflar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+          <button class="ok" type="button" id="galIleri" aria-label="Sonraki fotoğraflar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+        </div>
+      </div>
       <div class="gallery" id="gallery"></div>
+      <div class="gal-ilerleme" aria-hidden="true"><i id="galCubuk"></i></div>
     </div>
   </section>
 
@@ -817,8 +928,8 @@
         <h2>Kapı açma, kilit ve anahtar</h2>
         <h3>Kapı açma ve acil çilingir</h3>
         <p>Ev kapısı, daire kapısı, çelik kapı ve iş yeri kapısı açma. Anahtar içeride kaldığında ya da kilit kırıldığında kapıya ve kilide zarar vermemeye özen gösteririz.</p>
-        <h3>Anahtar çoğaltma ve kumanda kopyalama</h3>
-        <p>Kapı anahtarı, çelik kapı anahtarı ve asma kilit anahtarı çoğaltma; garaj, kepenk, otopark ve bariyer kumandası kopyalama, kumanda pili değişimi.</p>
+        <h3>Anahtar çoğaltma</h3>
+        <p>Kapı anahtarı, çelik kapı anahtarı, barel anahtarı ve asma kilit anahtarı çoğaltma; yedek anahtar hazırlama.</p>
         <h3>Kilit ve barel değişimi</h3>
         <p>Çelik kapı kilidi tamiri ve değişimi, barel (göbek) değişimi, gömme kilit, topuzlu kilit, cam kapı kilidi, elektronik ve şifreli kilit montajı, hidrolik kapı kapatıcı.</p>
       </div>
@@ -852,7 +963,7 @@
           <li><a href="#hizmetler">Anahtar çoğaltma</a></li>
           <li><a href="#hizmetler">Barel ve kilit değişimi</a></li>
           <li><a href="#hizmetler">Cam kapı kilidi</a></li>
-          <li><a href="#hizmetler">Kumanda kopyalama</a></li>
+          <li><a href="#hizmetler">Çelik kapı kilidi</a></li>
         </ul>
       </div>
       <div>
@@ -910,7 +1021,7 @@ const SSS = [
   ['Ücret ne kadar?', 'Ücret kapının, kilidin ve işin türüne göre değişir. Telefonda durumu anlatın, fiyatı işe başlamadan önce açıkça konuşalım.'],
   ['Anahtar çoğaltma ne kadar sürer?', 'Çoğu kapı ve çelik kapı anahtarı dükkânda beklerken birkaç dakikada hazır olur.'],
   ['Anahtarımı kaybettim, kilidi değiştirmem gerekir mi?', 'Kaybolan anahtar başkasının eline geçmiş olabilir. Güvenliğiniz için bareli (göbeği) değiştirmenizi öneririz; çelik kapılarda bu işlem kısa sürer.'],
-  ['Garaj ya da otopark kumandası kopyalıyor musunuz?', 'Evet. Garaj, kepenk, otopark ve bariyer kumandaları çoğaltılır, kumanda pili değiştirilir. Kumandanızı dükkâna getirmeniz yeterli.'],
+  ['Çelik kapımın kilidi sıkışıyor, komple değişmesi mi gerekir?', 'Çoğu zaman gerekmez. Kapı ayarı, pim ya da barel değişimiyle çözülebilir. Önce bakar, gerekeni söyleriz.'],
   ['Kredi kartı geçerli mi?', 'Evet, nakit ya da kredi kartıyla ödeme yapabilirsiniz.'],
   ['Hangi bölgelere geliyorsunuz?', 'Tatlısu başta olmak üzere Ümraniye\'nin tüm mahallelerine; Ataşehir, Sancaktepe ve Çekmeköy\'e de geliyoruz.']
 ];
@@ -926,6 +1037,42 @@ document.getElementById('sss-ld').textContent = JSON.stringify({
   '@context': 'https://schema.org', '@type': 'FAQPage',
   mainEntity: SSS.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } }))
 });
+
+/* ---- KAYAN FOTOĞRAFLAR (en üstteki büyük kare) ----
+   Her 4,5 saniyede bir sonraki fotoğrafa kayar; üstüne gelince durur, telefonda parmakla kaydırılır. */
+(() => {
+  const kutu = document.getElementById('kaydirici');
+  const track = kutu.querySelector('.track'), slides = [...track.children], dots = kutu.querySelector('.dots');
+  let i = 0, zamanlayici = null;
+  const git = n => {
+    i = (n + slides.length) % slides.length;
+    track.style.transform = 'translateX(' + (-100 * i) + '%)';
+    slides.forEach((s, k) => s.classList.toggle('on', k === i));
+    [...dots.children].forEach((d, k) => { d.classList.toggle('on', k === i); d.setAttribute('aria-current', k === i); });
+  };
+  slides.forEach((s, k) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.setAttribute('aria-label', (k + 1) + '. fotoğraf');
+    b.onclick = () => { git(k); basla(); };
+    dots.append(b);
+  });
+  kutu.querySelector('.ok.geri').onclick = () => { git(i - 1); basla(); };
+  kutu.querySelector('.ok.ileri').onclick = () => { git(i + 1); basla(); };
+  const dur = () => { clearInterval(zamanlayici); zamanlayici = null; };
+  // "Hareketi azalt" açık cihazlarda da fotoğraf değişir; sadece kayma animasyonu olmadan (CSS'te kapalı), biraz daha yavaş.
+  const sure = matchMedia('(prefers-reduced-motion: reduce)').matches ? 6000 : 4500;
+  const basla = () => { dur(); zamanlayici = setInterval(() => git(i + 1), sure); };
+  kutu.addEventListener('mouseenter', dur);
+  kutu.addEventListener('mouseleave', basla);
+  let x0 = null;
+  kutu.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; dur(); }, { passive: true });
+  kutu.addEventListener('touchend', e => {
+    if (x0 !== null) { const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) git(i + (dx < 0 ? 1 : -1)); }
+    x0 = null; basla();
+  });
+  document.addEventListener('visibilitychange', () => document.hidden ? dur() : basla());
+  git(0); basla();
+})();
 
 /* ---- GALERİ ---- */
 const SECIM_MODU = false; // true iken karelerde numara görünür
@@ -1009,7 +1156,6 @@ talepForm.addEventListener('submit', e => {
 if (PHOTOS.length) {
   const sec = document.getElementById('galeri'), grid = document.getElementById('gallery');
   const lb = document.getElementById('lightbox'), lbImg = lb.querySelector('img'), lbVid = lb.querySelector('video');
-  const ILK = 12; // sayfa açılınca görünen kare sayısı; kalanı "Tümünü göster" ile açılır
   let cur = 0;
   const stopVid = () => { lbVid.pause(); lbVid.removeAttribute('src'); lbVid.load(); };
   const closeLb = () => { lb.classList.remove('open'); stopVid(); };
@@ -1028,7 +1174,6 @@ if (PHOTOS.length) {
     const b = document.createElement('button');
     b.type = 'button';
     b.setAttribute('aria-label', p.alt || 'Fotoğraf');
-    if (i >= ILK) b.hidden = true;
     const img = document.createElement('img');
     img.src = p.src; img.alt = p.alt || ''; img.loading = 'lazy';
     b.append(img);
@@ -1037,13 +1182,28 @@ if (PHOTOS.length) {
     b.onclick = () => show(i);
     grid.append(b);
   });
-  if (PHOTOS.length > ILK) {
-    const more = document.createElement('button');
-    more.type = 'button'; more.className = 'btn btn-primary more';
-    more.textContent = 'Tüm fotoğrafları göster (' + PHOTOS.length + ')';
-    more.onclick = () => { grid.querySelectorAll('button[hidden]').forEach(b => b.hidden = false); more.remove(); };
-    grid.after(more);
-  }
+  /* Oklarla kaydırma: her basışta görünen kadar ilerler */
+  const geri = document.getElementById('galGeri'), ileri = document.getElementById('galIleri');
+  const sayac = document.getElementById('galSayac'), cubuk = document.getElementById('galCubuk');
+  const sutun = () => (grid.querySelector('button')?.getBoundingClientRect().width || 200) + parseFloat(getComputedStyle(grid).columnGap || 12);
+  const adim = () => Math.max(1, Math.floor((grid.clientWidth + 12) / sutun())) * sutun();
+  // Kaydırma olayı gecikirse diye oka basınca da birkaç kez güncellenir
+  const kaydir = yon => { grid.scrollBy({ left: yon * adim() }); [120, 450, 900].forEach(ms => setTimeout(guncelle, ms)); };
+  geri.onclick = () => kaydir(-1);
+  ileri.onclick = () => kaydir(1);
+  const guncelle = () => {
+    const max = grid.scrollWidth - grid.clientWidth;
+    geri.disabled = grid.scrollLeft <= 2;
+    ileri.disabled = grid.scrollLeft >= max - 2;
+    const oran = max > 0 ? grid.scrollLeft / max : 1;
+    const gorunen = Math.round(grid.clientWidth / sutun()) * 2;
+    cubuk.style.width = Math.max(gorunen / PHOTOS.length, oran) * 100 + '%';
+    const son = Math.min(PHOTOS.length, Math.round((grid.scrollLeft + grid.clientWidth) / sutun()) * 2);
+    sayac.textContent = son + ' / ' + PHOTOS.length;
+  };
+  grid.addEventListener('scroll', guncelle, { passive: true });
+  addEventListener('resize', guncelle);
+  guncelle();
   lb.querySelector('.prev').onclick = e => { e.stopPropagation(); show(cur - 1); };
   lb.querySelector('.next').onclick = e => { e.stopPropagation(); show(cur + 1); };
   lb.onclick = e => { if (e.target !== lbVid) closeLb(); };

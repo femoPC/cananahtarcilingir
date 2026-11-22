@@ -21,15 +21,17 @@
 | | |
 | --- | --- |
 | 🎨 **Kendi paleti** | Koyu petrol yeşili, anahtar rengi pirinç sarısı ve krem; ürün fotoğrafları renk geçişli zeminlere oturuyor |
-| 🔐 **10 hizmet kartı + 26 iş** | Kapı açma, anahtar çoğaltma, barel, çelik kapı, cam kapı kilidi, kumanda kopyalama… her biri kendi fotoğrafıyla |
+| 🏛️ **Oda açılış ekranı** | Siteye ilk girişte (oturum başına bir kez) oda mührüyle *"Esnaf ve Sanatkârlar Odası'na kayıtlıyız"*; dokununca kapanır |
+| 🎞️ **Kayan fotoğraflar** | Üstte 5 karelik, oklu ve noktalı, kendiliğinden kayan fotoğraf; telefonda parmakla kaydırılır |
+| 🔐 **10 hizmet kartı + 25 iş** | Kapı açma, anahtar çoğaltma, barel, çelik kapı kilidi ve aksesuarları, cam kapı kilidi… her biri kendi fotoğrafıyla |
 | 🏅 **Güvenceler** | Anahtarcılar ve Çilingirler Odası'na kayıtlı, yetkili servis, 2009'dan beri, kapıda kredi kartı |
-| 🏷️ **Markalar** | Fotoğraflarla orantılı: Kale büyük, Yale orta, Mul-T-Lock, Keso, İTO, DAF, Yuma, Rana küçük |
+| 🚪 **Çelik kapı markaları** | Kale büyük kartta, Yale, Mul-T-Lock, DAF, Yuma fotoğraflı; görseller markaların resmî sitelerinden |
 | 💬 **Gerçek yorumlar** | Google'daki yorumlardan 6 tanesi, müşteri isimleri gizli; 4,4 puana tıklayınca tüm yorumlar açılır |
 | ❓ **Sık sorulan sorular** | 8 soru; hem sayfada hem Google için yapılandırılmış veri (FAQPage) olarak |
 | 📞 **Tek dokunuşla arama** | Telefonda ekranın altında hep duran *Hemen Ara · WhatsApp · Yol Tarifi* çubuğu |
 | 📝 **WhatsApp talep formu** | Talep hazır mesaj olarak WhatsApp'a düşer; sunucuda hiçbir şey saklanmaz |
 | 📈 **Canlı ziyaret sayacı** | *"Sitemiz bugün X kez ziyaret edildi"* — gerçek sayı, her gece 00:00'da sıfırlanır |
-| 🖼️ **56'lık galeri** | Önce kilitler ve anahtarlar, sonra dükkân; büyük görünüm, ok tuşlarıyla gezinme, videolar sayfada |
+| 🖼️ **56'lık galeri** | Oklarla yana kayan iki sıra, sayaç ve ilerleme çubuğu; önce kilitler ve anahtarlar, dokununca büyük görünüm, videolar sayfada |
 
 ---
 
@@ -37,11 +39,15 @@
 
 <table>
   <tr>
+    <td align="center" colspan="2"><img src="docs/acilis.png" alt="Açılış ekranı" width="760"><br><sub><b>Açılış</b> — siteye ilk girişte oda kaydı</sub></td>
+  </tr>
+  <tr>
     <td align="center" width="50%"><img src="docs/hizmetler.jpg" alt="Hizmetler"><br><sub><b>Yapabildiğimiz işler</b> — fotoğraflı hizmet kartları</sub></td>
     <td align="center" width="50%"><img src="docs/puan.jpg" alt="Yorumlar"><br><sub><b>Yorumlar</b> — Google puanı ve isimsiz gerçek yorumlar</sub></td>
   </tr>
   <tr>
-    <td align="center" colspan="2"><img src="docs/galeri.jpg" alt="Galeri" width="760"><br><sub><b>Galeri</b> — önce kilit ve anahtarlar; kalanı tek tıkla açılır, videolar sayfada oynar</sub></td>
+    <td align="center" width="50%"><img src="docs/markalar.jpg" alt="Markalar"><br><sub><b>Markalar</b> — çelik kapıda çalıştığımız markalar</sub></td>
+    <td align="center" width="50%"><img src="docs/galeri.jpg" alt="Galeri"><br><sub><b>Galeri</b> — oklarla kayan iki sıra, dokununca büyür</sub></td>
   </tr>
 </table>
 
@@ -83,6 +89,7 @@ Bu site tek bir oturumda, Google Haritalar sayfasındaki birkaç satırlık bilg
 7. **Sayaç** — önce "günde bir kişi bir kez", sonra her girişte artan haliyle canlı ziyaret sayacı.
 8. **İnce ayar** — kısmi dolu beşinci yıldız, Google yorumlarına giden linkler, 7/24 çalışma saatleri.
 9. **Yeni tasarım** — petrol yeşili ve pirinç paleti; fotoğraflı hizmet kartları, oda ve yetkili servis rozetleri, fotoğraflarla orantılı marka bölümü, isimsiz Google yorumları, sık sorulan sorular ve arama motorları için hizmet bölgesi metni.
+10. **Oda ve kayan fotoğraflar** — siteye ilk girişte oda kaydı ekranı, üstte oda şeridi, oklu kayan fotoğraf ve oklarla kayan galeri; markalar bölümü çelik kapı odaklı hâle geldi, kumanda kopyalama çıkarıldı.
 
 ---
 
@@ -131,6 +138,9 @@ npm run deploy     # canlıya yükler
 | Çalışma saatleri | `public/index.html` → iletişim kartı, *Çalışma Saatleri* satırı, `openingHoursSpecification` |
 | Galeri | `public/galeri.js` (liste), `public/index.html` → `SONA` (sıralama) |
 | Sık sorulan sorular | `public/index.html` → `SSS` listesi |
+| Açılış ekranı | `public/index.html` → `#acilis` (süre: `setTimeout(kapat, 2600)`) |
+| Kayan fotoğraflar | `public/index.html` → `#kaydirici` içindeki `.slide`'lar |
+| Marka görselleri | `public/fotograflar/markalar/` |
 | Yorumlar, markalar, hizmet bölgeleri | `public/index.html` → `#yorumlar`, `#markalar`, `.seo` bölümleri |
 
 ---
