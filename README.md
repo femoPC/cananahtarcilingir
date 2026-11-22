@@ -20,13 +20,16 @@
 
 | | |
 | --- | --- |
+| 🎨 **Kendi paleti** | Koyu petrol yeşili, anahtar rengi pirinç sarısı ve krem; ürün fotoğrafları renk geçişli zeminlere oturuyor |
+| 🔐 **10 hizmet kartı + 26 iş** | Kapı açma, anahtar çoğaltma, barel, çelik kapı, cam kapı kilidi, kumanda kopyalama… her biri kendi fotoğrafıyla |
+| 🏅 **Güvenceler** | Anahtarcılar ve Çilingirler Odası'na kayıtlı, yetkili servis, 2009'dan beri, kapıda kredi kartı |
+| 🏷️ **Markalar** | Fotoğraflarla orantılı: Kale büyük, Yale orta, Mul-T-Lock, Keso, İTO, DAF, Yuma, Rana küçük |
+| 💬 **Gerçek yorumlar** | Google'daki yorumlardan 6 tanesi, müşteri isimleri gizli; 4,4 puana tıklayınca tüm yorumlar açılır |
+| ❓ **Sık sorulan sorular** | 8 soru; hem sayfada hem Google için yapılandırılmış veri (FAQPage) olarak |
 | 📞 **Tek dokunuşla arama** | Telefonda ekranın altında hep duran *Hemen Ara · WhatsApp · Yol Tarifi* çubuğu |
-| 💬 **WhatsApp talep formu** | Aramak istemeyen müşteri formu doldurur, talep hazır mesaj olarak WhatsApp'a düşer. Sunucuda hiçbir şey saklanmaz |
-| ⭐ **Google puanı** | 4,4 puan (beşinci yıldız tam %40 dolu); tıklayınca doğrudan Google'daki yorumlar açılır |
+| 📝 **WhatsApp talep formu** | Talep hazır mesaj olarak WhatsApp'a düşer; sunucuda hiçbir şey saklanmaz |
 | 📈 **Canlı ziyaret sayacı** | *"Sitemiz bugün X kez ziyaret edildi"* — gerçek sayı, her gece 00:00'da sıfırlanır |
-| 🖼️ **56'lık galeri** | Google Haritalar'daki fotoğraf ve videoların tamamı; büyük görünüm, ok tuşlarıyla gezinme |
-| 🌙 **7/24** | Gece yarısı da kapıda kalana hizmet |
-| 📱 **Mobil öncelikli** | Müşterilerin çoğu telefondan gelir; her ekran telefonda denendi |
+| 🖼️ **56'lık galeri** | Önce kilitler ve anahtarlar, sonra dükkân; büyük görünüm, ok tuşlarıyla gezinme, videolar sayfada |
 
 ---
 
@@ -34,18 +37,11 @@
 
 <table>
   <tr>
-    <td align="center" width="50%"><img src="docs/hizmetler.jpg" alt="Hizmetler"><br><sub><b>Hizmetler</b> — çilingir, anahtar, 7/24 acil</sub></td>
-    <td align="center" width="50%"><img src="docs/puan.jpg" alt="Google puanı"><br><sub><b>Neden biz</b> — Google puanı, tıklanınca yorumlara gider</sub></td>
+    <td align="center" width="50%"><img src="docs/hizmetler.jpg" alt="Hizmetler"><br><sub><b>Yapabildiğimiz işler</b> — fotoğraflı hizmet kartları</sub></td>
+    <td align="center" width="50%"><img src="docs/puan.jpg" alt="Yorumlar"><br><sub><b>Yorumlar</b> — Google puanı ve isimsiz gerçek yorumlar</sub></td>
   </tr>
   <tr>
-    <td align="center" colspan="2"><img src="docs/galeri.jpg" alt="Galeri" width="760"><br><sub><b>Galeri</b> — ilk 9 kare, kalanı tek tıkla açılır; videolar sayfada oynar</sub></td>
-  </tr>
-</table>
-
-<table>
-  <tr>
-    <td align="center"><img src="docs/mobil.jpg" alt="Mobil ana ekran" width="260"><br><sub>Telefonda ilk ekran</sub></td>
-    <td align="center"><img src="docs/mobil-form.jpg" alt="Mobil talep formu" width="260"><br><sub>WhatsApp'a düşen talep formu</sub></td>
+    <td align="center" colspan="2"><img src="docs/galeri.jpg" alt="Galeri" width="760"><br><sub><b>Galeri</b> — önce kilit ve anahtarlar; kalanı tek tıkla açılır, videolar sayfada oynar</sub></td>
   </tr>
 </table>
 
@@ -86,6 +82,7 @@ Bu site tek bir oturumda, Google Haritalar sayfasındaki birkaç satırlık bilg
 6. **Alan adı** — `cananahtarcilingir.com` Cloudflare'den alındı, site Cloudflare Workers'a yüklendi, HTTPS otomatik.
 7. **Sayaç** — önce "günde bir kişi bir kez", sonra her girişte artan haliyle canlı ziyaret sayacı.
 8. **İnce ayar** — kısmi dolu beşinci yıldız, Google yorumlarına giden linkler, 7/24 çalışma saatleri.
+9. **Yeni tasarım** — petrol yeşili ve pirinç paleti; fotoğraflı hizmet kartları, oda ve yetkili servis rozetleri, fotoğraflarla orantılı marka bölümü, isimsiz Google yorumları, sık sorulan sorular ve arama motorları için hizmet bölgesi metni.
 
 ---
 
@@ -132,7 +129,9 @@ npm run deploy     # canlıya yükler
 | Telefon / WhatsApp | `public/index.html` içinde `905323810212` geçen yerler |
 | Google puanı, yorum sayısı | `public/index.html` → `STATS` listesi, puan kartı, üstteki rozet (yıldız doluluğu: `kismiYildiz`) |
 | Çalışma saatleri | `public/index.html` → iletişim kartı, *Çalışma Saatleri* satırı, `openingHoursSpecification` |
-| Galeri | `public/galeri.js` |
+| Galeri | `public/galeri.js` (liste), `public/index.html` → `SONA` (sıralama) |
+| Sık sorulan sorular | `public/index.html` → `SSS` listesi |
+| Yorumlar, markalar, hizmet bölgeleri | `public/index.html` → `#yorumlar`, `#markalar`, `.seo` bölümleri |
 
 ---
 
