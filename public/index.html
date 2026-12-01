@@ -251,6 +251,8 @@
   /* Tam genişlikte yatay kart (kumanda pili) */
   .svc.yatay{grid-column:1/-1;flex-direction:row;align-items:stretch}
   .svc.yatay .ph{width:240px;flex:none;aspect-ratio:auto;min-height:150px}
+  .svc.yatay .ph.kumandalar{width:360px;display:grid;place-items:center;padding:16px 18px}
+  .svc.yatay .ph.kumandalar svg{width:100%;height:auto;max-height:170px;overflow:visible}
   .svc.yatay .body{justify-content:center;padding:22px 26px}
   .svc.yatay .tags{display:flex;margin-top:8px;padding-top:0}
   /* Fotoğraflı büyük kartlar */
@@ -465,8 +467,9 @@
     .svc p{font-size:.85rem}
     .svc .tags{display:none}
     .svc.big .tags,.svc.yatay .tags{display:flex}
-    .svc.yatay .ph{width:130px;min-height:0}
-    .svc.yatay .ph svg{width:64px;height:48px}
+    .svc.yatay{flex-direction:column}
+    .svc.yatay .ph.kumandalar{width:auto;padding:18px 24px 12px}
+    .svc.yatay .ph.kumandalar svg{max-height:160px}
     .svc.yatay .body{padding:16px 16px 18px}
     .points,.seo-grid{grid-template-columns:1fr}
     .gallery{grid-auto-columns:calc((100% - 16px) / 3);gap:8px}
@@ -714,12 +717,46 @@
         </article>
 
         <article class="svc yatay">
-          <div class="ph coral"><span class="glyph" aria-hidden="true">
-            <svg width="96" height="72" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="2" width="10" height="20" rx="3.2"/><circle cx="8" cy="7.5" r="1.6"/><path d="M6 12.5h4M6 15.5h4"/>
-              <rect x="18" y="7" width="11" height="10" rx="1.6"/><path d="M29 10.5h1.2v3H29M21 12h5M23.5 9.5v5"/>
+          <div class="ph coral kumandalar">
+            <!-- Markasız kumanda çizimleri: oto kumandası, garaj kumandası, otopark/bariyer kumandası ve düğme pil -->
+            <svg viewBox="0 0 260 150" role="img" aria-label="Oto, garaj ve otopark kumandaları ile düğme pil">
+              <defs>
+                <linearGradient id="kGovde" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3a3a"/><stop offset="1" stop-color="#141414"/></linearGradient>
+                <linearGradient id="kTus" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4a4a"/><stop offset="1" stop-color="#262626"/></linearGradient>
+                <radialGradient id="kPil" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#f4f4f2"/><stop offset=".55" stop-color="#c9ccd0"/><stop offset="1" stop-color="#8e9399"/></radialGradient>
+                <filter id="kGolge" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#141414" flood-opacity=".28"/></filter>
+              </defs>
+              <!-- oto kumandası -->
+              <g filter="url(#kGolge)" transform="rotate(-10 52 76)">
+                <rect x="26" y="22" width="52" height="104" rx="24" fill="url(#kGovde)"/>
+                <circle cx="52" cy="36" r="5.5" fill="none" stroke="#5a5a5a" stroke-width="2.5"/>
+                <circle cx="52" cy="62" r="10" fill="url(#kTus)"/><circle cx="52" cy="86" r="10" fill="url(#kTus)"/><circle cx="52" cy="110" r="8" fill="url(#kTus)"/>
+                <g fill="none" stroke="#c9a36a" stroke-width="1.6" stroke-linecap="round"><rect x="48" y="61" width="8" height="6" rx="1"/><path d="M49.5 61v-2.5a2.5 2.5 0 0 1 5 0V61"/>
+                <rect x="48" y="85" width="8" height="6" rx="1"/><path d="M49.5 85v-2.5a2.5 2.5 0 0 1 5-.5"/><path d="M48.5 110h7"/></g>
+              </g>
+              <!-- garaj kumandası -->
+              <g filter="url(#kGolge)">
+                <rect x="98" y="18" width="62" height="112" rx="14" fill="url(#kGovde)"/>
+                <circle cx="129" cy="32" r="3" fill="#c9a36a"/>
+                <g fill="url(#kTus)"><circle cx="115" cy="62" r="10"/><circle cx="143" cy="62" r="10"/><circle cx="115" cy="90" r="10"/><circle cx="143" cy="90" r="10"/></g>
+                <g fill="#e8d4ac" font-family="Segoe UI, Arial, sans-serif" font-size="9" font-weight="700" text-anchor="middle"><text x="115" y="65">1</text><text x="143" y="65">2</text><text x="115" y="93">3</text><text x="143" y="93">4</text></g>
+                <rect x="112" y="112" width="34" height="4" rx="2" fill="#2e2e2e"/>
+              </g>
+              <!-- otopark / bariyer kumandası -->
+              <g filter="url(#kGolge)" transform="rotate(8 200 72)">
+                <rect x="180" y="24" width="40" height="96" rx="20" fill="url(#kGovde)"/>
+                <circle cx="200" cy="38" r="4.5" fill="none" stroke="#5a5a5a" stroke-width="2.5"/>
+                <circle cx="200" cy="66" r="9.5" fill="url(#kTus)"/><circle cx="200" cy="92" r="9.5" fill="url(#kTus)"/>
+                <g fill="none" stroke="#c9a36a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M196 68l4-4 4 4"/><path d="M196 90l4 4 4-4"/></g>
+              </g>
+              <!-- düğme pil -->
+              <g filter="url(#kGolge)">
+                <circle cx="226" cy="122" r="21" fill="url(#kPil)" stroke="#7d8288" stroke-width="1"/>
+                <circle cx="226" cy="122" r="16" fill="none" stroke="#a7acb2" stroke-width="1"/>
+                <g fill="#4a4f55" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle"><text x="226" y="120" font-size="11" font-weight="800">+</text><text x="226" y="131" font-size="6.5" font-weight="700">3V</text></g>
+              </g>
             </svg>
-          </span></div>
+          </div>
           <div class="body">
             <h3>Kumanda Pili Değişimi</h3>
             <p>Oto kumandası, otopark, bariyer ve garaj kumandalarına pil takılır. Kumandanızı dükkâna getirmeniz yeterli.</p>
