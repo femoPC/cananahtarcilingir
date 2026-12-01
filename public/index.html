@@ -57,7 +57,8 @@
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Çelik kapı kilit tamiri" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Cam kapı kilidi montajı" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Elektronik ve şifreli kilit montajı" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Kapı kapatıcı montajı" } }
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Kapı kapatıcı montajı" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Kumanda pili değişimi (oto, otopark, bariyer, garaj)" } }
     ]
   }
 }
@@ -247,6 +248,11 @@
   .svc p{color:var(--muted);font-size:.92rem;line-height:1.5}
   .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:10px}
   .tags span{font-size:.75rem;font-weight:700;color:var(--ink-3);background:#ebe8e3;border-radius:999px;padding:4px 10px}
+  /* Tam genişlikte yatay kart (kumanda pili) */
+  .svc.yatay{grid-column:1/-1;flex-direction:row;align-items:stretch}
+  .svc.yatay .ph{width:240px;flex:none;aspect-ratio:auto;min-height:150px}
+  .svc.yatay .body{justify-content:center;padding:22px 26px}
+  .svc.yatay .tags{display:flex;margin-top:8px;padding-top:0}
   /* Fotoğraflı büyük kartlar */
   .svc.big{grid-column:span 2;min-height:340px;color:#fff;border:0;background:var(--ink)}
   .svc.big .ph{position:absolute;inset:0;aspect-ratio:auto;background:none}
@@ -458,7 +464,10 @@
     .svc h3{font-size:.98rem}
     .svc p{font-size:.85rem}
     .svc .tags{display:none}
-    .svc.big .tags{display:flex}
+    .svc.big .tags,.svc.yatay .tags{display:flex}
+    .svc.yatay .ph{width:130px;min-height:0}
+    .svc.yatay .ph svg{width:64px;height:48px}
+    .svc.yatay .body{padding:16px 16px 18px}
     .points,.seo-grid{grid-template-columns:1fr}
     .gallery{grid-auto-columns:calc((100% - 16px) / 3);gap:8px}
     .dock{display:flex}
@@ -703,6 +712,20 @@
             <div class="tags"><span>Asma kilit</span><span>Kapı zinciri</span><span>Anahtar kutusu</span></div>
           </div>
         </article>
+
+        <article class="svc yatay">
+          <div class="ph coral"><span class="glyph" aria-hidden="true">
+            <svg width="96" height="72" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="2" width="10" height="20" rx="3.2"/><circle cx="8" cy="7.5" r="1.6"/><path d="M6 12.5h4M6 15.5h4"/>
+              <rect x="18" y="7" width="11" height="10" rx="1.6"/><path d="M29 10.5h1.2v3H29M21 12h5M23.5 9.5v5"/>
+            </svg>
+          </span></div>
+          <div class="body">
+            <h3>Kumanda Pili Değişimi</h3>
+            <p>Oto kumandası, otopark, bariyer ve garaj kumandalarına pil takılır. Kumandanızı dükkâna getirmeniz yeterli.</p>
+            <div class="tags"><span>Oto kumandası</span><span>Otopark</span><span>Bariyer</span><span>Garaj</span></div>
+          </div>
+        </article>
       </div>
 
       <div class="alljobs">
@@ -733,6 +756,9 @@
           <li>Kapı ve pencere emniyet sistemleri</li>
           <li>Asma kilit</li>
           <li>Anahtar kutusu</li>
+          <li>Oto kumandası pili</li>
+          <li>Otopark ve bariyer kumandası pili</li>
+          <li>Garaj kumandası pili</li>
         </ul>
       </div>
     </div>
@@ -952,6 +978,8 @@
         <p>Ev kapısı, daire kapısı, çelik kapı ve iş yeri kapısı açma. Anahtar içeride kaldığında ya da kilit kırıldığında kapıya ve kilide zarar vermemeye özen gösteririz.</p>
         <h3>Anahtar çoğaltma</h3>
         <p>Kapı anahtarı, çelik kapı anahtarı, barel anahtarı ve asma kilit anahtarı çoğaltma; yedek anahtar hazırlama.</p>
+        <h3>Kumanda pili değişimi</h3>
+        <p>Oto kumandası, otopark, bariyer ve garaj kumandalarına pil takılır.</p>
         <h3>Kilit ve barel değişimi</h3>
         <p>Çelik kapı kilidi tamiri ve değişimi, barel (göbek) değişimi, gömme kilit, topuzlu kilit, cam kapı kilidi, elektronik ve şifreli kilit montajı, hidrolik kapı kapatıcı.</p>
       </div>
@@ -1042,6 +1070,7 @@ const SSS = [
   ['Anahtar çoğaltma ne kadar sürer?', 'Çoğu kapı ve çelik kapı anahtarı dükkânda beklerken birkaç dakikada hazır olur.'],
   ['Anahtarımı kaybettim, kilidi değiştirmem gerekir mi?', 'Kaybolan anahtar başkasının eline geçmiş olabilir. Güvenliğiniz için bareli (göbeği) değiştirmenizi öneririz; çelik kapılarda bu işlem kısa sürer.'],
   ['Çelik kapımın kilidi sıkışıyor, komple değişmesi mi gerekir?', 'Çoğu zaman gerekmez. Kapı ayarı, pim ya da barel değişimiyle çözülebilir. Önce bakar, gerekeni söyleriz.'],
+  ['Araba ya da garaj kumandamın pili bitti, takıyor musunuz?', 'Evet. Oto kumandası, otopark, bariyer ve garaj kumandalarına pil takıyoruz; kumandanızı dükkâna getirmeniz yeterli.'],
   ['Kredi kartı geçerli mi?', 'Evet, nakit ya da kredi kartıyla ödeme yapabilirsiniz.'],
   ['Hangi bölgelere geliyorsunuz?', 'Tatlısu başta olmak üzere Ümraniye\'de Atakent, Mehmet Akif, Atatürk ve Şerifali mahallelerine; Ataşehir\'e de geliyoruz.']
 ];

@@ -23,7 +23,7 @@
 | 🎨 **Antrasit + pirinç** | Renk geçişli antrasit bölümler, anahtar rengi pirinç vurgular ve kırık beyaz zemin; sekme simgesi de pirinç zeminde antrasit anahtar |
 | 🏛️ **Oda açılış ekranı** | Siteye ilk girişte (oturum başına bir kez) oda mührüyle *"Esnaf ve Sanatkârlar Odası'na kayıtlıyız"*; dokununca kapanır |
 | 🎞️ **Kayan fotoğraflar** | Üstte 5 karelik, oklu ve noktalı, kendiliğinden kayan fotoğraf; telefonda parmakla kaydırılır |
-| 🔐 **10 hizmet kartı + 25 iş** | Kapı açma, anahtar çoğaltma, barel, çelik kapı kilidi ve aksesuarları, cam kapı kilidi… her biri kendi fotoğrafıyla |
+| 🔐 **11 hizmet kartı + 28 iş** | Kapı açma, anahtar çoğaltma, barel, çelik kapı kilidi ve aksesuarları, cam kapı kilidi, kumanda pili… |
 | 🏅 **Güvenceler** | Anahtarcılar ve Çilingirler Odası'na kayıtlı, yetkili servis, 2009'dan beri, kapıda kredi kartı |
 | 🚪 **Çelik kapı markaları** | 8 markanın hepsi logolu (logolar dükkânın kendi marka afişinden); Kale büyük kartta, Yale, Mul-T-Lock, Keso, DAF, Yuma fotoğraflı |
 | 💬 **Gerçek yorumlar** | Google'daki yorumlardan 6 tanesi, müşteri isimleri gizli; 4,4 puana tıklayınca tüm yorumlar açılır |
@@ -93,6 +93,7 @@ Bu site tek bir oturumda, Google Haritalar sayfasındaki birkaç satırlık bilg
 11. **Kapıda kilit ve anahtar** — kapı fotoğrafları, dükkânın kendi kapı açma ve cam kapı videolarından alınan, kapıda kilit ve anahtarın göründüğü karelerle değiştirildi (`public/fotograflar/isler/`).
 12. **Logolar ve bölgeler** — markaların hepsine logo eklendi, Keso'ya anahtarlı silindir fotoğrafı kondu; hizmet bölgeleri Tatlısu, Atakent, Mehmet Akif, Atatürk, Şerifali ve Ataşehir olarak daraltıldı.
 13. **Antrasit + pirinç** — beş premium palet denendi; düzen aynı kalarak antrasit + pirinç seçildi. Sekme ve telefon ana ekranı simgesi eklendi (`public/favicon.svg`, `favicon-32.png`, `icon-192.png`, `apple-touch-icon.png`).
+14. **Kumanda pili** — oto kumandası, otopark, bariyer ve garaj kumandalarına pil takma hizmeti eklendi (hizmet kartı, iş listesi, SSS ve yapılandırılmış veri).
 
 ---
 
