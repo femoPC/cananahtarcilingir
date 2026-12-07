@@ -138,7 +138,7 @@ npm run deploy     # canlıya yükler
 | Ne | Nerede |
 | --- | --- |
 | Telefon / WhatsApp | `public/index.html` içinde `905323810212` geçen yerler |
-| Google puanı, yorum sayısı | `public/index.html` → `STATS` listesi, puan kartı, üstteki rozet (yıldız doluluğu: `kismiYildiz`) |
+| Google puanı, yorum sayısı | `public/index.html` → `const GOOGLE = { puan, yorum }` satırı (sayfadaki tüm yazılar, istatistik bandı ve yıldız doluluğu buradan güncellenir) |
 | Çalışma saatleri | `public/index.html` → iletişim kartı, *Çalışma Saatleri* satırı, `openingHoursSpecification` |
 | Galeri | `public/galeri.js` (liste), `public/index.html` → `SONA` (sıralama) |
 | Sık sorulan sorular | `public/index.html` → `SSS` listesi |
