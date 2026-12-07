@@ -11,6 +11,9 @@
   "exports": {
     "Sayac": { "type": "durable-object", "storage": "sqlite" }
   },
+  // Her gün 04:00 UTC (Türkiye saatiyle 07:00): Google puanı ve yorum sayısı güncellenir.
+  // Anahtar: npx wrangler secret put GOOGLE_API_KEY
+  "triggers": { "crons": ["0 4 * * *"] },
   "routes": [
     { "pattern": "cananahtarcilingir.com", "custom_domain": true },
     { "pattern": "www.cananahtarcilingir.com", "custom_domain": true }

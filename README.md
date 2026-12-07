@@ -68,11 +68,15 @@ flowchart LR
     W -->|/api/ziyaret| S[(Sayaç<br>gün → sayı)]
     Z -->|talep formu| WA([WhatsApp])
     Z -->|puana tıklayınca| G([Google yorumları])
+    C([Her gün 07:00]) -->|Places API| P([Google puanı + yorum sayısı])
+    P --> S
+    W -->|/api/google| S
 ```
 
 - **Site**, `public/` klasöründeki düz HTML/CSS/JS dosyalarından ibaret. Derleme, çerçeve, veritabanı yok; açılması hızlı, bozulacak parçası az.
 - **Sayaç** tek bir Cloudflare Durable Object. Gün başına tek satır tutuyor (`2026-11-17 → 42`), o kadar. Sadece kendi sitemizden gelen istekleri sayıyor; başka sitelerden şişirilemiyor.
 - **Talep formu** sunucuya hiç uğramıyor: bilgiler müşterinin kendi WhatsApp'ında hazır mesaj olarak açılıyor.
+- **Google puanı ve yorum sayısı** her gün 07:00'de (Türkiye saati) Google'ın resmî Places API'sinden çekilip saklanıyor; sayfa açılınca `/api/google`'dan okuyor. Yorum metni ya da isim çekilmiyor, sadece iki sayı. Günlük çekim kaçarsa ilk ziyaretçide arka planda yeniden deneniyor (saatte en fazla bir kez). Veri yoksa sayfadaki yedek değerler (`const GOOGLE = { puan, yorum }`) görünüyor.
 
 ---
 
@@ -130,6 +134,7 @@ npm run dev        # http://localhost:8787 — yerel sayaç canlıdakinden ayrı
 
 ```bash
 npx wrangler login # bir kez, tarayıcıdan Cloudflare izni
+npx wrangler secret put GOOGLE_API_KEY # bir kez, Google Places API (New) anahtarı
 npm run deploy     # canlıya yükler
 ```
 

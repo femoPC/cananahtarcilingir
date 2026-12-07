@@ -1091,11 +1091,11 @@ const YORUMLAR = 'https://www.google.com/maps/place/Can+Elektrik+%C3%87ilingir+A
 document.querySelectorAll('[data-yorum]').forEach(a => a.href = YORUMLAR);
 
 /* ---- GOOGLE PUANI VE YORUM SAYISI ----
-   Tek yer: burayı değiştirince sayfadaki bütün puan / yorum sayısı yazıları,
-   istatistik bandı ve kısmi dolu beşinci yıldız birlikte güncellenir.
-   (Sayfadaki sabit yazılar da arama motorları için aynı değerlerle tutulur.) */
+   Güncel rakamlar her gün Google'dan otomatik çekilir (/api/google) ve sayfa açılınca buraya yazılır.
+   Aşağıdaki değerler yedektir: otomatik veri gelmezse bunlar görünür (arama motorları da bunları okur).
+   Sayfadaki bütün puan / yorum yazıları, istatistik bandı ve kısmi dolu beşinci yıldız buradan beslenir. */
 const GOOGLE = { puan: 4.4, yorum: 44 };
-(() => {
+function googleUygula() {
   const puanYazi = GOOGLE.puan.toLocaleString('tr-TR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   document.querySelectorAll('[data-g="puan"]').forEach(e => e.textContent = puanYazi);
   document.querySelectorAll('[data-g="sayi"]').forEach(e => e.textContent = GOOGLE.yorum);
@@ -1103,7 +1103,8 @@ const GOOGLE = { puan: 4.4, yorum: 44 };
     a.setAttribute('aria-label', a.getAttribute('aria-label').replace(/\d+ yorum/, GOOGLE.yorum + ' yorum').replace(/\d,\d/, puanYazi)));
   const dolu = Math.round(Math.min(Math.max(GOOGLE.puan - 4, 0), 1) * 100) + '%';
   document.querySelectorAll('#kismiYildiz stop').forEach(s => s.setAttribute('offset', dolu));
-})();
+}
+googleUygula();
 
 /* ---- İSTATİSTİKLER ----
    value: sayı (sayarak animasyonla gelir) · text: sabit yazı */
@@ -1219,6 +1220,25 @@ if (!reduce && 'IntersectionObserver' in window) {
   }), { threshold: .4 });
   statsEl.querySelectorAll('[data-count]').forEach(n => io.observe(n));
 }
+
+/* Güncel Google puanı ve yorum sayısı (günde bir kez Google'dan çekilir). Gelmezse yedek değerler kalır. */
+(async () => {
+  try {
+    const r = await fetch('/api/google', { cache: 'no-store' });
+    if (!r.ok) return;
+    const g = await r.json();
+    if (!(g.puan >= 1 && g.puan <= 5) || !(g.yorum >= 1)) return;
+    GOOGLE.puan = g.puan; GOOGLE.yorum = g.yorum;
+    googleUygula();
+    // istatistik bandındaki sayılar (sayma animasyonu da bu değerleri kullanır)
+    statsEl.querySelectorAll('[data-count]').forEach(n => {
+      const s = n._s;
+      if (s.label === 'Google puanı') s.value = GOOGLE.puan;
+      if (s.label === 'Müşteri yorumu') s.value = GOOGLE.yorum;
+      n.textContent = fmt(s.value, s.decimals) + (s.suffix || '');
+    });
+  } catch (e) {}
+})();
 
 /* ---- BUGÜN ZİYARET ----
    Sayfa her açıldığında sayaç 1 artar. Sayı sunucuda gün bazında tutulur, kişisel bilgi saklanmaz.
