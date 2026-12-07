@@ -68,7 +68,8 @@ flowchart LR
     W -->|/api/ziyaret| S[(Sayaç<br>gün → sayı)]
     Z -->|talep formu| WA([WhatsApp])
     Z -->|puana tıklayınca| G([Google yorumları])
-    C([Her gün 07:00]) -->|Places API| P([Google puanı + yorum sayısı])
+    H([Her pazartesi]) -->|Google Haritalar'daki puan + yorum sayısı| A
+    C([Her gün 07:00, anahtar varsa]) -->|Places API| P([Google puanı + yorum sayısı])
     P --> S
     W -->|/api/google| S
 ```
@@ -76,7 +77,8 @@ flowchart LR
 - **Site**, `public/` klasöründeki düz HTML/CSS/JS dosyalarından ibaret. Derleme, çerçeve, veritabanı yok; açılması hızlı, bozulacak parçası az.
 - **Sayaç** tek bir Cloudflare Durable Object. Gün başına tek satır tutuyor (`2026-11-17 → 42`), o kadar. Sadece kendi sitemizden gelen istekleri sayıyor; başka sitelerden şişirilemiyor.
 - **Talep formu** sunucuya hiç uğramıyor: bilgiler müşterinin kendi WhatsApp'ında hazır mesaj olarak açılıyor.
-- **Google puanı ve yorum sayısı** her gün 07:00'de (Türkiye saati) Google'ın resmî Places API'sinden çekilip saklanıyor; sayfa açılınca `/api/google`'dan okuyor. Yorum metni ya da isim çekilmiyor, sadece iki sayı. Günlük çekim kaçarsa ilk ziyaretçide arka planda yeniden deneniyor (saatte en fazla bir kez). Veri yoksa sayfadaki yedek değerler (`const GOOGLE = { puan, yorum }`) görünüyor.
+- **Google puanı ve yorum sayısı** her pazartesi haftalık kontrolde güncelleniyor. Claude'un zamanlanmış görevi Google Haritalar'daki işletme sayfasına bakıyor. Sayılar değiştiyse `node araclar/google-guncelle.mjs <puan> <yorum>` ile sayfayı güncelliyor, commit atıp canlıya alıyor. Yorum metni ya da isim alınmıyor, sadece iki sayı.
+- **İsteğe bağlı günlük çekim:** `GOOGLE_API_KEY` tanımlanırsa Worker her gün 07:00'de (Türkiye saati) iki sayıyı Google'ın resmî Places API'sinden çekiyor ve sayfa açılınca `/api/google`'dan okuyor. Anahtar yoksa bu kısım devre dışı ve sayfadaki değerler (`const GOOGLE = { puan, yorum }`) görünüyor.
 
 ---
 
@@ -118,6 +120,7 @@ Bu site tek bir oturumda, Google Haritalar sayfasındaki birkaç satırlık bilg
 │   ├── galeri.js        # Galerideki 56 fotoğraf/videonun listesi
 │   ├── _headers         # Güvenlik başlıkları
 │   └── fotograflar/     # Galeri dosyaları
+├── araclar/             # google-guncelle.mjs: Google puanı ve yorum sayısını sayfaya yazar
 ├── src/index.js         # Ziyaret sayacı (Cloudflare Worker + Durable Object)
 ├── wrangler.jsonc       # Cloudflare ayarları: alan adları, sayaç
 └── docs/                # Bu sayfadaki ekran görüntüleri
@@ -134,7 +137,7 @@ npm run dev        # http://localhost:8787 — yerel sayaç canlıdakinden ayrı
 
 ```bash
 npx wrangler login # bir kez, tarayıcıdan Cloudflare izni
-npx wrangler secret put GOOGLE_API_KEY # bir kez, Google Places API (New) anahtarı
+npx wrangler secret put GOOGLE_API_KEY # isteğe bağlı: günlük Google çekimi için Places API (New) anahtarı
 npm run deploy     # canlıya yükler
 ```
 
@@ -143,7 +146,7 @@ npm run deploy     # canlıya yükler
 | Ne | Nerede |
 | --- | --- |
 | Telefon / WhatsApp | `public/index.html` içinde `905323810212` geçen yerler |
-| Google puanı, yorum sayısı | `public/index.html` → `const GOOGLE = { puan, yorum }` satırı (sayfadaki tüm yazılar, istatistik bandı ve yıldız doluluğu buradan güncellenir) |
+| Google puanı, yorum sayısı | Her pazartesi otomatik. Elle: `node araclar/google-guncelle.mjs 4.4 44` (sayfadaki tüm yazıları, istatistik bandını ve yıldız doluluğunu günceller) |
 | Çalışma saatleri | `public/index.html` → iletişim kartı, *Çalışma Saatleri* satırı, `openingHoursSpecification` |
 | Galeri | `public/galeri.js` (liste), `public/index.html` → `SONA` (sıralama) |
 | Sık sorulan sorular | `public/index.html` → `SSS` listesi |

@@ -847,7 +847,7 @@
             <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21.2l1.5-7L2 9.4l7-.8L12 2Z"/></svg>
             <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21.2l1.5-7L2 9.4l7-.8L12 2Z"/></svg>
             <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21.2l1.5-7L2 9.4l7-.8L12 2Z"/></svg>
-            <!-- 4,4 puan: beşinci yıldızın %40'ı dolu. Puan değişirse iki offset değerini güncelleyin. -->
+            <!-- Beşinci yıldızın dolu kısmı puana göre: araclar/google-guncelle.mjs iki offset değerini de günceller. -->
             <svg width="22" height="22" viewBox="0 0 24 24"><defs><linearGradient id="kismiYildiz"><stop offset="40%" stop-color="currentColor"/><stop offset="40%" stop-color="currentColor" stop-opacity=".25"/></linearGradient></defs><path fill="url(#kismiYildiz)" d="m12 2 3 6.6 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21.2l1.5-7L2 9.4l7-.8L12 2Z"/></svg>
           </div>
           <p>Google Haritalar'da <span data-g="sayi">44</span> müşteri yorumu</p>
@@ -1091,8 +1091,9 @@ const YORUMLAR = 'https://www.google.com/maps/place/Can+Elektrik+%C3%87ilingir+A
 document.querySelectorAll('[data-yorum]').forEach(a => a.href = YORUMLAR);
 
 /* ---- GOOGLE PUANI VE YORUM SAYISI ----
-   Güncel rakamlar her gün Google'dan otomatik çekilir (/api/google) ve sayfa açılınca buraya yazılır.
-   Aşağıdaki değerler yedektir: otomatik veri gelmezse bunlar görünür (arama motorları da bunları okur).
+   Aşağıdaki değerler her pazartesi haftalık kontrolde Google Haritalar'a bakılarak güncellenir
+   (node araclar/google-guncelle.mjs <puan> <yorum>; elle de çalıştırılabilir). Arama motorları bunları okur.
+   GOOGLE_API_KEY tanımlanırsa sayfa açılınca /api/google'dan gelen günlük değer bunların yerine geçer.
    Sayfadaki bütün puan / yorum yazıları, istatistik bandı ve kısmi dolu beşinci yıldız buradan beslenir. */
 const GOOGLE = { puan: 4.4, yorum: 44 };
 function googleUygula() {
